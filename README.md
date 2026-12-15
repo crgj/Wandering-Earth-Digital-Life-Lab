@@ -1,5 +1,7 @@
 # Wandering Earth Digital Life Lab
 
+[在线体验 · Open the lab](https://crgj.github.io/Wandering-Earth-Digital-Life-Lab/) · [下载离线运行包 · Download](https://github.com/crgj/Wandering-Earth-Digital-Life-Lab/releases/latest/download/Wandering-Earth-Digital-Life-Lab-Web.zip)
+
 **流浪地球 · 数字生命研究所**
 
 An unofficial Three.js fan project with six interactive Gaussian splat portraits and seven physics experiments. With Node.js 20+ installed, run `node server.mjs` and open [the lab](http://127.0.0.1:8753/). The interface is in Chinese. No package install is needed to visit the lab.
@@ -7,6 +9,8 @@ An unofficial Three.js fan project with six interactive Gaussian splat portraits
 本地 Three.js 生命档案站。场景、人物档案和六层中庭为非商业纪念创作。核查记录见[电影档期与计时](docs/上映倒计时.md)、[六份人物资料](docs/人物资料.md)、[研究所和中庭新闻](docs/研究所设定.md)及[七项物理实验](docs/物理学核查.md)。
 
 ## 启动
+
+直接打开上方的在线体验链接即可进入。GitHub Pages 自动发布 `main` 分支的 `site/` 目录，更新网页文件后由 [GitHub Actions](https://github.com/crgj/Wandering-Earth-Digital-Life-Lab/actions/workflows/pages.yml) 部署。也可手动运行该工作流。
 
 使用装有 Node.js 20 或更新版本的电脑，在 Windows 下双击 `start.cmd`，或在项目目录运行 `node server.mjs`。打开 [本地中庭](http://127.0.0.1:8753/) 或 [长按进入的蓝图版本](http://127.0.0.1:8753/?blueprint)。也可用 `node server.mjs --port=8754` 指定其他端口。内置服务器提供 Brotli、gzip 传输与 ETag 重验。服务器仅监听本机，关闭启动窗口或按 Ctrl+C 可停止服务。
 
