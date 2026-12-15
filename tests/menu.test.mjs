@@ -1,0 +1,35 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {archiveMenu} from '../site/menu.js';
+
+test('生命档案控制人物菜单，收起后不可聚焦，键盘能进入下级并返回上级',()=>{
+  const parent=new EventTarget(),panel=new EventTarget();
+  const attributes=new Map();
+  parent.setAttribute=(k,v)=>attributes.set(k,v);
+  parent.focus=()=>focus=parent;
+  let focus;
+  const buttons=Array.from({length:5},()=>({focus(){focus=this}}));
+  const key=(target,key)=>target.dispatchEvent(Object.assign(new Event('keydown',{cancelable:true}),{key}));
+  panel.dataset={};
+  const menu=archiveMenu(parent,panel,buttons);
+  assert.equal(attributes.get('aria-expanded'),'true');
+  parent.dispatchEvent(new Event('click'));
+  assert.equal(panel.inert,true);
+  assert.equal(attributes.get('aria-expanded'),'false');
+  menu.suspend(true);
+  menu.suspend(false);
+  assert.equal(panel.inert,true);
+  menu.current(2);
+  key(parent,'ArrowRight');
+  assert.equal(panel.inert,false);
+  assert.equal(focus,buttons[2]);
+  menu.suspend(true);
+  assert.equal(attributes.get('aria-expanded'),'false');
+  menu.suspend(false);
+  assert.equal(panel.inert,false);
+  key(panel,'Escape');
+  assert.equal(focus,parent);
+  assert.equal(panel.inert,true);
+  parent.dispatchEvent(new Event('click'));
+  assert.equal(panel.inert,false);
+});

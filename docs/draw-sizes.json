@@ -1,0 +1,128 @@
+[
+  {
+    "file": "han-duoduo-360-4x.sog",
+    "mobileBytes": 1342441,
+    "desktopBytes": 1742105,
+    "baseSHA256": "3e823b9c677a60853c2499e838763393c2815de37baaa9da09a3229af6fd7ffd",
+    "mobileSHA256": "7651ecdb764a7c8b830c7c9a051a8894bef8bcd95ae093410e46251600bbc379",
+    "extraSHA256": "41595cde40c1fe159286a9fbb01e5624070e2b5a8d3a914bb6c3b49ed62b6f33",
+    "commonRows": 82497,
+    "referenceSHA256": [
+      "9465ea54e24eae8ed7d313cbba58bd8943cc7457d3b7f8770c374ac351491c08",
+      "db9f987eea6ba81b067033502adfd9704115e498986761ee8f8fbd2460583e0f"
+    ],
+    "decodedSHA256": [
+      "3b2c6a3e23b431939a392c408bf53d189d5f923ffeec168d7885c108528cd4fb",
+      "d0cc142fb669c64f504c3f2b28415a5b8f8debd876bdbdd5f6f294daeab1f09a"
+    ],
+    "renderedSHA256": [
+      "17851d32c7803e8e1eb0d2958df7a9a50e0ec4da568317b30ba418a6b8601f99",
+      "22138eaeef60c868fe4bc00464f455ebc18a7c37e4cbf076bc85258fe3db455a"
+    ]
+  },
+  {
+    "file": "han-duoduo-adult-360-4x.sog",
+    "mobileBytes": 1361689,
+    "desktopBytes": 1750169,
+    "baseSHA256": "995d707953c2a0968de877b31813b335269fb600ae5a78dc0ad53759cc4f803e",
+    "mobileSHA256": "3b765994f544a398157992500b9ee7973377df7514633c8f9de48be36aeffdf0",
+    "extraSHA256": "4ced45c7c7ba2357e77cc6c7d0d0c9543dcb624832b6875377e7cef3e774a409",
+    "commonRows": 78199,
+    "referenceSHA256": [
+      "5f752848c1414db391d0d511fa6c5055b23c07294e3b0bc46e8fc6455f53e97a",
+      "0e26cbdbbe72779fd2e25bc109b354bc1ebf112043e136a7731f10647bf0fe32"
+    ],
+    "decodedSHA256": [
+      "4606628195d76be3c94706cdd9909e50ad8d7d53757479beaf77d2351d6ec48d",
+      "9b3b04335767bfa0996dc69301fe93aa65e7e86d9e027f26e66245e9643f7fd4"
+    ],
+    "renderedSHA256": [
+      "5e85a882a80626e51e6f47761afaccaf34a50a740feb4c0125b73393d97fab49",
+      "3e1dae594f5b3a1f889c46da85214b02e96542535592f77b3d9e22a06ee46b03"
+    ]
+  },
+  {
+    "file": "han-ziang-360-4x.sog",
+    "mobileBytes": 1315952,
+    "desktopBytes": 1706738,
+    "baseSHA256": "c8b918f7def8b261412e90a26648f3c6fceb6ed9b79b36f10ef92463c5d06d4a",
+    "mobileSHA256": "a0162aeae4d83bde14bd7cc833b92111b38c6c1b67a9ac47c7f0c619fb39bfb6",
+    "extraSHA256": "75187c619b0506fd2ec255eaab9cb05ec154189ae44627c41d07313910ad6ce9",
+    "commonRows": 81886,
+    "referenceSHA256": [
+      "4db9fe69c3fe9a752eb1bc7743ea5b71be94a1fe7ce80f174445fdf5b0edf120",
+      "aea9c14fb24109c91e61926f4ddb6c647eccb0056a12acc42d805c463ae85603"
+    ],
+    "decodedSHA256": [
+      "c71334a9441dfbc986e6c44f2c2f55f8aca3d4ebbab37b5343fe7276e4a538c1",
+      "c42215712bfcd25d9b8648acf940a26e6aafc68cb3db1c01c705d251a9adfca9"
+    ],
+    "renderedSHA256": [
+      "f02485e5228cc5b5cf452a5d622e3630964f9be27cee58a2d7ad0a94d5668b13",
+      "f312b401e70d52fe8910c95fd8d602c05403d60f5f4df3a1fc44b18591475dbe"
+    ]
+  },
+  {
+    "file": "jia-de-360-4x.sog",
+    "mobileBytes": 1342059,
+    "desktopBytes": 1737061,
+    "baseSHA256": "6ae5065762be332628574258418e367c99d87c9b63697cae04cc2859d6fffad2",
+    "mobileSHA256": "53476095aaceaf3bd8b4c94815032585226406e3d8d82262baa10358795814d7",
+    "extraSHA256": "92c83138ad0c5b4582a9d1eb75c9bc3fef6a12b962959e651b25d41f5b9ed050",
+    "commonRows": 80688,
+    "referenceSHA256": [
+      "ba09d0347f63efe99d14bb060fae2e7891aeecc691fd63836119b9f0b0251b21",
+      "9279b93b217620085b5d8df29794bdd0befd2929bb803ce2d6d4be3871adcb77"
+    ],
+    "decodedSHA256": [
+      "6746eb91282648b61ec0066ceca02cf4210c341534526c6f1c8b9d6cbdaf58c4",
+      "2203bb2d74e76d7c08896a7fa3c2dcc79344bf623b20e682b7251bb3265cdcdb"
+    ],
+    "renderedSHA256": [
+      "83c540064445ba62841c5c58d9347af8d93f33d3d23a4e70e8230d5b8c2c79fa",
+      "06c40f1c2b1e97d68ef1ed5161f003096fb3324adec3512ce5c3617520a70251"
+    ]
+  },
+  {
+    "file": "navigator-badge-360-4x.sog",
+    "mobileBytes": 1223140,
+    "desktopBytes": 1598586,
+    "baseSHA256": "79dd48aed8e519d686f75ec84ac76eda995530bd801ce9f1597c021906b3ff79",
+    "mobileSHA256": "60a747b167f3a6091aa47905d90b6d3a8ec44c41f949ec881d2dc73db23f3bfe",
+    "extraSHA256": "81509da5208734706ba34706acec7a66b323d3ad8644b74ef272da096c90dbe9",
+    "commonRows": 83096,
+    "referenceSHA256": [
+      "0d95aa0d41766cc0232e6ce44fa0d30c61e2264f9a8dc407057f2abef8e748a3",
+      "44aa03a048da30379a48f975d03cd369e1af0ce652123d487ccd6d527d252147"
+    ],
+    "decodedSHA256": [
+      "e79e697c5955a772976cc5e06265462c7566bd5997719d2d7aa5d83d6e31c1da",
+      "a6323b36ed2e277c89a5c5e7c443b6981271e098a393a4238df9f7564a2f49c8"
+    ],
+    "renderedSHA256": [
+      "3e9852e8e8810e302f51e86cf92995b6fb3476f74d619e62d52b38e903332174",
+      "4052c526f4faca0112e66c2dfce85ca957bd13695218548cd8e49054c270f4c4"
+    ]
+  },
+  {
+    "file": "zhou-zhezhi-360-4x.sog",
+    "mobileBytes": 1202012,
+    "desktopBytes": 1567786,
+    "baseSHA256": "a32a3ea7faedaa8005c965a5416671cb79fea2736483535d842519001f3c5382",
+    "mobileSHA256": "ac7cce81248674b6159c1e7b22402a53d49b73d57edb9709b229dcbaf7bb30ad",
+    "extraSHA256": "02ebc47371c5cf1b38a2309e440acbe4171bf54a15eb63664817e004254dfd84",
+    "commonRows": 82473,
+    "referenceSHA256": [
+      "6e609bc492d2f61fa49670b84edaf05b8eda21e5734007015ac4a669c71db65b",
+      "ee555dcc4a90278b9579156408a1bd59a385be1039c1282df41ec25a0fbcdd85"
+    ],
+    "decodedSHA256": [
+      "339b3bf1cdde0348a244c47c3c846a97e3dbe2679ce6d5b0bd0824673cf08083",
+      "4679a36358ca06ee0fdcd9dcb03b1e8c33ef3002485e1f7db0e96f0fda2d5873"
+    ],
+    "renderedSHA256": [
+      "a694becd092387e3e09818171e8fe5fdd6864dea23afd49cb148df6232025260",
+      "f32a421df55602ab4f16a8ea7cc6987aa3ac25a083733ce2395583f46f99c104"
+    ]
+  }
+]

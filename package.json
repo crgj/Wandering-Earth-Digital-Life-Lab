@@ -1,0 +1,15 @@
+{
+  "dependencies": {
+    "three": "0.180.0"
+  },
+  "type": "module",
+  "scripts": {
+    "test": "node --test",
+    "build:engine": "node tools/engine.mjs",
+    "import:cast": "python -B tools/import_cast.py",
+    "start": "node server.mjs"
+  },
+  "devDependencies": {
+    "esbuild": "0.25.12"
+  }
+}

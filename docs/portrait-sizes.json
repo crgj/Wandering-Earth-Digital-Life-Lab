@@ -1,0 +1,92 @@
+[
+  {
+    "file": "han-duoduo-360-4x.sog",
+    "sourceBytes": 4656314,
+    "bytes": 3068334,
+    "sourceSHA256": "8255365289899aed3862810aa5627d08f98f9ebb276031140b0527b91bbd31d0",
+    "sha256": "f1555b8dcb22dd206dee64937bfadbe35e49852bc9747dfbad79a643044c2774",
+    "count": 241900,
+    "rms": {
+      "means": 5.27e-05,
+      "quats": 0.009646,
+      "scales": 0.0231762,
+      "sh0": 0.0083419,
+      "shN": 0.0131457
+    }
+  },
+  {
+    "file": "han-duoduo-adult-360-4x.sog",
+    "sourceBytes": 4619944,
+    "bytes": 3046075,
+    "sourceSHA256": "907d6f34c09df0243a8d8ada9fed8d6489931d79ac93d4d652811b4955f827aa",
+    "sha256": "cd1c724b89c7bb000e2b017b0e108f9a0e2ac660c2c76865ea0e7a927588bf36",
+    "count": 241900,
+    "rms": {
+      "means": 5.36e-05,
+      "quats": 0.0096396,
+      "scales": 0.0235243,
+      "sh0": 0.0086565,
+      "shN": 0.0104342
+    }
+  },
+  {
+    "file": "han-ziang-360-4x.sog",
+    "sourceBytes": 4541790,
+    "bytes": 2993594,
+    "sourceSHA256": "f7eff5c1cbb5cf32be665bdc80d84d50124002a5ccb818ac2f00b2e8ad5eae7f",
+    "sha256": "fd5dc5d8ce9434eeeca3aea7880ee3b59acd0240eb473c5e09b77077e50ab083",
+    "count": 241900,
+    "rms": {
+      "means": 4.98e-05,
+      "quats": 0.009633,
+      "scales": 0.02432,
+      "sh0": 0.0086871,
+      "shN": 0.0131551
+    }
+  },
+  {
+    "file": "jia-de-360-4x.sog",
+    "sourceBytes": 4614430,
+    "bytes": 3039970,
+    "sourceSHA256": "8a0b3b0d51639987a422ca8c9f3a2a976ece7f4f234eea0831a646862e416a07",
+    "sha256": "3606536de37f3ff1e13a301da2f58f3a168935a54aeeeeb554b003e4840b6027",
+    "count": 241900,
+    "rms": {
+      "means": 6.43e-05,
+      "quats": 0.0096418,
+      "scales": 0.0240664,
+      "sh0": 0.0084743,
+      "shN": 0.0121911
+    }
+  },
+  {
+    "file": "navigator-badge-360-4x.sog",
+    "sourceBytes": 4408857,
+    "bytes": 2897528,
+    "sourceSHA256": "7260adf232a793d3fb59f989db88187bb093f906cdaa52921aa307eb0d3e748c",
+    "sha256": "25667b603475a34a4a0c9a7d8d1358fed4a24e8a01ad696186e6162ff5a63c32",
+    "count": 241900,
+    "rms": {
+      "means": 5.87e-05,
+      "quats": 0.0096389,
+      "scales": 0.0238831,
+      "sh0": 0.0079796,
+      "shN": 0.0119779
+    }
+  },
+  {
+    "file": "zhou-zhezhi-360-4x.sog",
+    "sourceBytes": 4401926,
+    "bytes": 2855749,
+    "sourceSHA256": "966b44ca1368e4b800c61c05c3b84a1bf96dd31facd956fb6d8e15a48e5d6a29",
+    "sha256": "c2078daebe322dbe3732b8c3a996135b99afcc4c0fde549581693fbb2ea195e5",
+    "count": 241900,
+    "rms": {
+      "means": 4.67e-05,
+      "quats": 0.0096463,
+      "scales": 0.024246,
+      "sh0": 0.0062344,
+      "shN": 0.0113615
+    }
+  }
+]

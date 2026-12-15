@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<title>移动端恢复回归</title>
+<style>body{background:#101822;color:#adfaff}iframe{border:0}pre{white-space:pre-wrap}</style>
+<pre id="result">正在验证移动端恢复</pre>
+<iframe width="320" height="568" src="/check/"></iframe>
+<script type="module">
+const frame=document.querySelector('iframe'),report=document.querySelector('pre');
+const log=msg=>report.textContent+='\n'+msg;
+const within=async condition=>{
+  const start=performance.now();
+  while(!condition()){
+    if(performance.now()-start>30000)throw Error('等待超时');
+    await new Promise(requestAnimationFrame);
+  }
+};
+try{
+  const el=id=>frame.contentDocument.getElementById(id);
+  const name=()=>el('name').textContent;
+  await within(()=>el('lab')?.getAttribute('aria-busy')==='false');
+  const canvas=el('viewport'),gl=canvas.getContext('webgl2');
+  log('启动成功 '+canvas.width+' × '+canvas.height);
+  function audit(stage){
+    const code=gl.getError();
+    log(stage+' 0x'+code.toString(16));
+    if(code!==gl.NO_ERROR)throw Error(stage+' WebGL 状态异常');
+  }
+  audit('中庭');
+  const ext=gl.getExtension('WEBGL_lose_context');
+  if(!ext)throw Error('不支持模拟上下文丢失');
+  const people=el('people').children;
+  people[0].click();
+  await within(()=>name()===people[0].textContent);
+  log('首份肖像 '+name());audit('切换前');
+  people[1].click();people[3].click();people[4].click();
+  ext.loseContext();
+  await within(()=>!el('graphics').hidden);
+  log('恢复提示已显示 0x'+gl.getError().toString(16));
+  ext.restoreContext();
+  await within(()=>el('graphics').hidden);
+  log('资源重建 0x'+gl.getError().toString(16));
+  await within(()=>name()===people[4].textContent&&el('fps').textContent!=='--');
+  log('恢复后按最后一次选择显示 '+name());
+  audit('恢复后');
+  const tag=el('bio');
+  el('form').focus();
+  el('form').scrollIntoView({block:'center'});
+  await new Promise(requestAnimationFrame);
+  if(tag.getBoundingClientRect().y<568*.60)throw Error('小屏标注偏离');
+  log('标注位置正确');
+  frame.width='844';frame.height='390';
+  await within(()=>canvas.width>canvas.height);
+  frame.width='320';frame.height='568';
+  await within(()=>canvas.height>canvas.width);
+  await new Promise(requestAnimationFrame);
+  audit('转屏后');
+  log('PASS');
+}catch(e){log('FAIL '+e.message)}
+</script>
+</html>
