@@ -24,14 +24,14 @@ header small{display:block;font-size:.96em;letter-spacing:.06em;color:#a5acb3;ma
 header :is(button,a){justify-content:flex-start;letter-spacing:.1em;font:500 1em var(--sans);text-shadow:0 1px 6px #000}
 nav :is(button,a){display:flex;height:2.16em;opacity:.67;position:relative;transition:all .2s}
 nav button:hover,nav button:focus-visible,#archive,.person[aria-pressed=true]{opacity:1;color:white}
-.rednote{align-items:center;gap:.36em;text-decoration:none;color:inherit;opacity:.92;white-space:nowrap;--cyan:#ff97a5}
-.rednote svg{color:var(--cyan);width:1em;height:1em;stroke-width:2;transition:transform .2s}
-.rednote:is(:hover,:focus-visible){opacity:1;color:var(--cyan);text-shadow:0 0 9px #ff697e80}
+.rednote{align-items:center;gap:.36em;text-decoration:none;color:inherit;opacity:.92;white-space:nowrap;--control-accent:#ff97a5}
+.rednote svg{color:var(--control-accent);width:1em;height:1em;stroke-width:2;transition:transform .2s}
+.rednote:is(:hover,:focus-visible){opacity:1;color:var(--control-accent);text-shadow:0 0 9px #ff697e80}
 .rednote:is(:hover,:focus-visible) svg{transform:translate(.1em,-.1em)}
 .rednote span{display:none}
 @media(hover:hover) and (orientation:landscape) and (min-height:540px){
   .rednote span{display:block;position:absolute;top:100%;left:0;pointer-events:none;font-size:.86em;letter-spacing:.04em;
-    color:#ffe3e8;background:#0b121be6;border-left:2px solid var(--cyan);padding:.42em .7em;opacity:0;transform:translateY(-4px);transition:opacity .2s,transform .2s}
+    color:#ffe3e8;background:#0b121be6;border-left:2px solid var(--control-accent);padding:.42em .7em;opacity:0;transform:translateY(-4px);transition:opacity .2s,transform .2s}
   .rednote:is(:hover,:focus-visible) span{opacity:1;transform:none}
 }
 .person::before{content:"";width:.37em;height:.37em;background:var(--accent);opacity:0;transition:opacity .16s;position:absolute;left:.11em}
@@ -255,7 +255,7 @@ dd{margin:0;color:var(--cyan);text-align:right}
 :is(.actions,.tools,.pager,.sheet-top,.channels) button,#plan,#retry{position:relative}
 :is(nav,.actions,.tools,.pager,.sheet-top,.channels) button::after,.rednote::after,#plan::after,#retry::after{
   content:"";position:absolute;inset:1px -4px;pointer-events:none;
-  --rule:linear-gradient(var(--cyan),var(--cyan));
+  --rule:linear-gradient(var(--control-accent,var(--cyan)),var(--control-accent,var(--cyan)));
   background:var(--rule) left top / 5px 1px,var(--rule) left top / 1px 5px,
     var(--rule) right bottom / 5px 1px,var(--rule) right bottom / 1px 5px,
     linear-gradient(104deg,transparent 40%,#83e6ff3d 50%,transparent 60%) 120% center / 250% 100%;
