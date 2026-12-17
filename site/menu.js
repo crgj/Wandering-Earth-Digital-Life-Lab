@@ -1,3 +1,5 @@
+import {onLanguageChange,t} from './locale.js';
+
 export function portraitThumb(file,doc=document){
   const photo=doc.createElement('img');
   photo.className='portrait-thumb';
@@ -12,19 +14,23 @@ export function portraitThumb(file,doc=document){
 export function personButton(file,index,select,doc=document){
   const button=doc.createElement('button'),name=doc.createElement('span');
   name.className='person-name';
-  name.textContent=file.name;
   button.className='person';
   const identity=doc.createElement('span');
   identity.className='person-identity';
-  identity.textContent=file.identity;
   button.append(name,portraitThumb(file,doc),identity);
   const edition=doc.createElement('span');
   edition.className='edition';
-  edition.textContent=file.film==='流浪地球2'?'Ⅱ':'Ⅰ';
+  edition.textContent=file.part===2?'Ⅱ':'Ⅰ';
   button.append(edition);
   button.style.setProperty('--order',index);
-  button.title=file.label+'　《'+file.film+'》';
-  button.setAttribute('aria-label',button.title);
+  function render(){
+    name.textContent=file.name;
+    identity.textContent=file.identity;
+    button.title=file.label+t('　《'+file.film+'》',' · '+file.film);
+    button.setAttribute('aria-label',button.title);
+  }
+  render();
+  onLanguageChange(render);
   button.setAttribute('aria-pressed','false');
   button.onclick=()=>select(index);
   return button;

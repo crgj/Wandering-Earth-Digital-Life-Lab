@@ -108,6 +108,7 @@ function smallName(entry,opacity){
         gl_FragColor=vec4(ink.rgb,ink.a*opacity);
       }`
   }));
+  plane.userData.title=entry.title;
   return plane;
 }
 
@@ -149,6 +150,12 @@ function feedbackMarker(scene,{entry,first},source){
         occupied.push(p.clone());
         pose.position.unproject(camera);
         plane??=add(smallName(entry,intensity));
+        if(plane.userData.title!==entry.title){
+          const paint=plane.material.uniforms.paint;
+          paint.value.dispose();
+          paint.value=lettering(entry);
+          plane.userData.title=entry.title;
+        }
       }
       intensity.value=opacity;
       uniforms.travel.value=travel;

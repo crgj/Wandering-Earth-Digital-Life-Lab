@@ -1,3 +1,4 @@
+import {language} from './locale.js';
 import {workstation} from './desktop.js';
 import * as T from 'three';
 import {onAir} from './news.js';
@@ -147,11 +148,11 @@ function drawPanel(kind){
     bar(18,h-20,w-36,3,blue);
     if(tall){
       type(channel.code,32,99,70);type('N° '+serial,310,97,39,amber);
-      type(channel.name,32,165,43,cyan);
+      type(channel.name,32,165,43,cyan,410);
       bar(32,200,416,3,blue);
       diagram(story,240,450,.96);
       type(story.readout,36,753,65,amber,409);
-      type(story.topic,37,826,39,cyan);
+      type(story.topic,37,826,39,cyan,409);
       story.lines.forEach((s,i)=>type(s,30,965+i*114,92,ice,417));
       bar(33,1139,414,3,blue);
       wrap(story.body,34,1212,12,36,55);
@@ -159,9 +160,9 @@ function drawPanel(kind){
       type('BJ',389,1563,32,cyan);
     }else{
       type(channel.code,43,164,130,ice);
-      type(channel.name,47,240,44,cyan);label(47,295);
+      type(channel.name,47,240,44,cyan,320);label(47,295);
       bar(392,52,3,277,blue);
-      type('N° '+serial+'   /   '+story.topic,461,96,48,cyan);
+      type('N° '+serial+'   /   '+story.topic,461,96,48,cyan,1180);
       type(story.headline,455,222,113,ice,1180);
       wrap(story.body,463,289,33,35,46);
       diagram(story,1980,155,.75);
@@ -170,14 +171,30 @@ function drawPanel(kind){
     texture.needsUpdate=true;
   }
   function wrap(body,x,y,columns,size,leading){
+    if(language==='en'){
+      const width=tall?410:1180;
+      const font=tall?24:27;
+      g.font='bold '+font+'px Consolas, "Microsoft YaHei", sans-serif';
+      let line='';
+      for(const word of body.split(' ')){
+        const next=line?line+' '+word:word;
+        if(g.measureText(next).width<=width){line=next;continue}
+        type(line,x,y,font,'#a9d6e0',width);
+        line=word;
+        y+=tall?44:34;
+      }
+      type(line,x,y,font,'#a9d6e0',width);
+      return;
+    }
     for(let i=0;i<body.length;i+=columns){
       type(body.slice(i,i+columns),x,y+leading*(i/columns),size,'#a9d6e0',columns*size);
     }
   }
-  let current;
+  let current,paintedLanguage;
   return {texture,update(seconds,mode,elapsed){
     const next=mode==='live'?onAir(kind,seconds):mode==='desktop'?Math.floor(elapsed*10):mode;
-    if(next===current)return false;
+    if(next===current&&language===paintedLanguage)return false;
+    paintedLanguage=language;
     if(mode==='live')paint(next);
     else{
       workstation(g,w,h,mode==='terminal',elapsed);

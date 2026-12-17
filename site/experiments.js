@@ -1,5 +1,7 @@
+import {bilingual} from './locale.js';
+
 // The journal is local. Reference pages open only if the reader follows a link.
-export const entries=[
+const originals=[
   {
     id:'tree',title:'牛顿的苹果',
     date:'1687 年',scientist:'艾萨克·牛顿',topic:'万有引力',
@@ -71,3 +73,68 @@ export const entries=[
     sources:[['纽约大学杠杆定律','https://math.nyu.edu/Archimedes/Lever/LeverLaw.html'],['圣安德鲁斯大学传记','https://mathshistory.st-andrews.ac.uk/Biographies/Archimedes/']]
   }
 ];
+
+const english={
+  tree:{
+    title:'Newton’s apple',date:'1687',scientist:'Isaac Newton',topic:'Universal gravitation',
+    history:'Newton published his law of universal gravitation in the Principia. The story of the falling apple comes from his later recollections. The researcher getting hit on the head is a joke we added.',
+    principle:'Earth and the apple attract each other. Treat the apple as a point mass. M and m are the masses of Earth and the apple, r is the distance to Earth’s center and G is the gravitational constant. For a nearly spherical Earth, doubling that distance reduces the force to a quarter.',
+    mathLabel:'The force is G times the product of the masses divided by the distance squared. Divide by the apple’s mass to get its acceleration.',
+    description:'The swaying branch changes the drop slightly. Over about 2.4 m, a tiny distance compared with Earth’s radius, the animation uses a constant acceleration of 9.81 m/s². The apple reaches the researcher in about 0.70 seconds.',
+    sources:['Trinity College, Cambridge','Royal Society','Law of universal gravitation']
+  },
+  grass:{
+    title:'Schrödinger’s cat',date:'1935',scientist:'Erwin Schrödinger',topic:'Superposition and entanglement',
+    history:'Imagine a nucleus with a one-in-two chance of decaying within an hour. A detector links the fate of a cat to that microscopic event. Schrödinger’s thought experiment asks why we see a definite outcome in the world around us.',
+    principle:'In an ideal model, the nucleus and cat are entangled. The numbers 0 and 1 denote no decay and decay, and A and D denote a living and a dead cat. Squaring the magnitudes of the complex amplitudes α and β gives the outcome probabilities. A superposition retains relative phase, which a joint interference experiment could in principle distinguish from a classical mixture.',
+    mathLabel:'The two joint states, no decay with a live cat and decay with a dead cat, have amplitudes alpha and beta. Their squared magnitudes sum to one.',
+    description:'A classical random draw gives our cat equal chances of peeking out or napping. Repeated trials measure those frequencies. Frequencies alone cannot demonstrate superposition.',
+    sources:['Schrödinger, section 5','MIT · History of quantum physics','Nobel lecture']
+  },
+  screen:{
+    title:'Maxwell’s demon',date:'11 December 1867',scientist:'James Clerk Maxwell',topic:'Information and the second law',
+    history:'In a letter to Peter Guthrie Tait, Maxwell imagined an observer who could see individual molecules. Could it create a temperature difference between two chambers of gas simply by opening and closing a small door? Kelvin later called this observer a demon.',
+    principle:'To work in cycles, the demon must manage its records. In 1961 Rolf Landauer described the thermodynamic cost of erasure. Consider a symmetric memory in a heat bath at absolute temperature T. If both states are equally likely and no usable correlations exist, reliably resetting one unknown bit releases at least the following average heat. The constant is Boltzmann’s constant.',
+    mathLabel:'Average heat per erased bit is at least Boltzmann’s constant times T times the natural logarithm of two. At 300 kelvin this is about 2.87 times ten to the minus 21 joules.',
+    description:'Each side starts with nine fast and nine slow molecules. The gate lets slow blue molecules travel left and fast orange ones travel right. This illustrates sorting. The animation cannot measure temperature or heat. Include the controller and its environment and the full cycle obeys the second law.',
+    sources:['Maxwell Foundation · Letters','Physics Today','Landauer’s 1961 paper','NIST · Boltzmann constant']
+  },
+  staff:{
+    title:'Helmholtz and energy',date:'23 July 1847',scientist:'Hermann von Helmholtz',topic:'Kinetic and potential energy',
+    history:'In his address On the Conservation of Force to the Physical Society of Berlin, Helmholtz used a common energy balance for motion, heat and other phenomena. His word “force” here corresponds to what we now call energy.',
+    principle:'Follow the vertical motion from engine cutoff to landing and neglect air resistance. As the researcher rises, kinetic energy turns into gravitational potential energy. Vertical speed reaches zero at the top. On the way down, the exchange reverses. On impact, some mechanical energy becomes internal energy and sound.',
+    mathLabel:'After cutoff, the sum of kinetic and gravitational potential energy is constant. The additional rise is the vertical cutoff speed squared divided by twice the gravitational acceleration.',
+    description:'Thrust stops 0.14 seconds after takeoff. The boots still glow briefly. With a vertical speed of 3.78 m/s at cutoff, the researcher rises another 0.73 m. Doubling that speed would quadruple the remaining rise.',
+    sources:['1847 address','Stanford Encyclopedia of Philosophy','Conservation of mechanical energy']
+  },
+  injector:{
+    title:'Galileo’s free fall',date:'1638',scientist:'Galileo Galilei',topic:'Free fall and constant acceleration',
+    history:'Galileo explored accelerated motion in Two New Sciences. Inclined planes slowed the motion enough for him to compare distances traveled over different time intervals.',
+    principle:'Released from rest in a uniform gravitational field without air resistance, an object falls a distance proportional to time squared. All masses share the same acceleration g, so two balls dropped from the same height land together. Double the drop and the time grows by a factor of about 1.414.',
+    mathLabel:'Distance fallen equals half the acceleration times time squared. Time equals the square root of twice the distance divided by the acceleration.',
+    description:'The balls have different radii and no assigned masses. Their centers start at different heights, but both lower edges are 14.792 m above the platform. At 9.81 m/s² they land together after about 1.74 seconds. Collisions and resistance govern the bouncing and rolling that follow.',
+    sources:['Museo Galileo','NASA · Free fall without air resistance']
+  },
+  wall:{
+    title:'Young’s double slit',date:'1801 and 1803',scientist:'Thomas Young',topic:'Interference of coherent waves',
+    history:'In 1801 Young presented his principle of interference to the Royal Society. In 1803 he described bright and dark bands formed by light passing around the edges of a narrow strip of paper. The second paper appeared in 1804.',
+    principle:'Two coherent sources emit in phase at the same frequency. At the wall the waves have the same polarization and amplitude. Their path difference is Δr and the wavelength is λ. Add the amplitudes and square the magnitude to get intensity. Whole wavelengths give bright fringes and odd multiples of half a wavelength give dark ones.',
+    mathLabel:'Relative intensity is the squared cosine of half the phase difference. Phase difference is two pi times the path difference divided by wavelength.',
+    description:'The two slits act as point sources 0.86 m apart with an illustrative wavelength of 0.214 m. We ignore diffraction from the slit widths. Along the perpendicular bisector the paths are equal, so the central fringe stays bright.',
+    sources:['Royal Society · 1801','Royal Society · 1803','University of Illinois · Interference']
+  },
+  hoist:{
+    title:'Archimedes’ lever',date:'3rd century BCE',scientist:'Archimedes of Syracuse',topic:'Torque balance and work',
+    history:'In propositions six and seven of Book I of On the Equilibrium of Planes, Archimedes showed that weights balance at distances from the pivot inversely proportional to their weights.',
+    principle:'Torque equals force F times the perpendicular distance d from the pivot to the line of action. Ignoring boom weight and friction, equal and opposite torques give zero angular acceleration. Balance reduces the torque needed to hold position. Lifting a load still takes energy.',
+    mathLabel:'Multiply each force by its lever arm. The products are equal. The change in gravitational potential energy is mass times gravitational acceleration times the height change.',
+    description:'A 500 kg counterweight on a 2 m arm balances a 1,000 kg crate on a 1 m arm. With the beam level and the load still, each torque is 9,810 N·m. The crane lifts the crate 12.6 m from floor one to four. The crate alone gains about 124 kJ in potential energy. Tap again after landing to send it back.',
+    sources:['NYU · Law of the lever','University of St Andrews · Biography']
+  }
+};
+
+export const entries=originals.map(entry=>{
+  const en=english[entry.id];
+  const sources=entry.sources.map(([,url],i)=>[en.sources[i],url]);
+  return bilingual(entry,{...en,sources});
+});

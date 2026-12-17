@@ -4,7 +4,7 @@
 
 **流浪地球 · 数字生命研究所**
 
-An unofficial Three.js fan project with six interactive Gaussian splat portraits and seven physics experiments. With Node.js 20+ installed, run `node server.mjs` and open [the lab](http://127.0.0.1:8753/). The interface is in Chinese. No package install is needed to visit the lab.
+An unofficial Three.js fan project with six interactive Gaussian splat portraits and seven physics experiments. With Node.js 20+ installed, run `node server.mjs` and open [the lab](http://127.0.0.1:8753/). The lab opens in Chinese for Chinese browser locales and in English otherwise. Use the language button to save your choice in this browser. No package install is needed to visit the lab.
 
 本地 Three.js 生命档案站。场景、人物档案和六层中庭为非商业纪念创作。核查记录见[电影档期与计时](docs/上映倒计时.md)、[六份人物资料](docs/人物资料.md)、[研究所和中庭新闻](docs/研究所设定.md)及[七项物理实验](docs/物理学核查.md)。
 
@@ -16,7 +16,7 @@ The concrete atrium, the animation that builds it from a blueprint and the overh
 
 ## 启动
 
-直接打开上方的在线体验链接即可进入。GitHub Pages 自动发布 `main` 分支的 `site/` 目录，更新网页文件后由 [GitHub Actions](https://github.com/crgj/Wandering-Earth-Digital-Life-Lab/actions/workflows/pages.yml) 部署。也可手动运行该工作流。
+直接打开上方的在线体验链接即可进入。首次访问时，浏览器首选语言为中文（含繁体中文等地区设置）则显示简体中文，其余显示英文。三维中庭左下角和文字版右上角均可切换。手动选择保存在当前浏览器，优先于默认语言。若浏览器禁止本地存储，切换在本次页面内仍然有效。GitHub Pages 自动发布 `main` 分支的 `site/` 目录，更新网页文件后由 [GitHub Actions](https://github.com/crgj/Wandering-Earth-Digital-Life-Lab/actions/workflows/pages.yml) 部署。也可手动运行该工作流。
 
 使用装有 Node.js 20 或更新版本的电脑，在 Windows 下双击 `start.cmd`，或在项目目录运行 `node server.mjs`。打开 [本地中庭](http://127.0.0.1:8753/) 或 [长按进入的蓝图版本](http://127.0.0.1:8753/?blueprint)。也可用 `node server.mjs --port=8754` 指定其他端口。内置服务器提供 Brotli、gzip 传输与 ETag 重验。服务器仅监听本机，关闭启动窗口或按 Ctrl+C 可停止服务。
 
@@ -140,5 +140,7 @@ npm run import:cast
 两轮平均耗时分别减少约 20% 和 22%。普通页面的实际 FPS 受设备、后台负载与浏览器调度影响。分开测量两版时，曾出现肖像 FPS 从 9.3 降至 3.2 的情况。因此用上述交替测量比较绘制开销，不据此推断固定 FPS。
 
 ## 验证
+
+运行 `npm ci` 后，用 `npx playwright-core install chromium` 安装测试浏览器，再运行 `node tools/check-languages.mjs`。该测试启动临时本地服务器，在 Chromium 中检查浏览器语言、手动切换、跨刷新记忆、文字档案、桌面与手机三维中庭的交互和原作链接。
 
 公开仓库不包含制作时的原始 SOG，仅跳过原件哈希核验。下载包校验和绘制预算测试照常运行。在项目目录运行 `npm ci` 安装开发依赖后，以 `node --test` 验证模型、档案竞态、标志点选、肖像固定朝向、按下时停止拨动、徽标轮播与手动重组、全局失稳、平视推进、帧率计时、HTTP 压缩与取消、新闻换稿、LED 位置、场景尺寸、环视消隐、人体骨架、巡走路线、树冠及标注投影。测试使用真实几何和相机，覆盖七项互动、三维名称显隐、初次收集及吊装往返。安装 glslangValidator 后可运行 `node tools/check-shaders.mjs`，离线编译场景使用的自定义 GLSL ES 3.00 着色器。另需在浏览器中确认着色器、移动端布局与动画。

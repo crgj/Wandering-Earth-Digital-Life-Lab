@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#080e15">
-<title>生命档案 · 中国科学院数字生命研究所｜流浪地球纪念站</title>
+<title data-en="Life Archives · Digital Life Lab | The Wandering Earth">生命档案 · 中国科学院数字生命研究所｜流浪地球纪念站</title>
 <link rel="icon" href="mark.svg">
 <link rel="stylesheet" href="lab.css">
 <script type="importmap">{"imports":{"three":"./vendor/three.module.min.js"}}</script>
@@ -13,6 +13,7 @@
 </head>
 <body>
 <svg xmlns="http://www.w3.org/2000/svg" class="symbols" aria-hidden="true">
+  <symbol id="globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></symbol>
   <symbol id="cube" viewBox="0 0 24 24"><path d="M12 2 21 7V17L12 22 3 17V7L12 2ZM3 7 12 12 21 7M12 12V22"/><path stroke-dasharray="2 2" d="M12 2V12M3 17 12 12 21 17"/></symbol>
   <symbol id="fullscreen" viewBox="0 0 24 24"><path d="M3 9V3H9M15 3H21V9M21 15V21H15M9 21H3V15"/></symbol>
   <symbol id="exit" viewBox="0 0 24 24"><path d="M2 8H8V2M16 2V8H22M22 16H16V22M8 22V16H2"/></symbol>
@@ -33,172 +34,174 @@
     </div>
     <div class="loader-track" aria-hidden="true"></div>
     <div class="loader-caption" role="status" aria-atomic="true">
-      <span id="stage">正在连接档案库</span>
+      <span id="stage" data-en="Connecting to the archive">正在连接档案库</span>
       <span class="step" aria-hidden="true"></span>
     </div>
-    <button id="reload" hidden>重新加载<svg><use href="#reset"></use></svg></button>
+    <button id="reload" hidden data-en="Reload">重新加载<svg><use href="#reset"></use></svg></button>
   </div>
 </div>
-<section id="reader" hidden aria-label="文字档案">
+<section id="reader" hidden aria-label="文字档案" data-en-label="Text archive">
   <article>
-    <div class="brand"><span class="sigil"></span>中国科学院数字生命研究所</div>
-    <h1>生命档案</h1>
+    <button type="button" class="language"><svg aria-hidden="true"><use href="#globe"/></svg><span></span></button>
+    <div class="brand" data-en="Digital Life Lab"><span class="sigil"></span>中国科学院数字生命研究所</div>
+    <h1 data-en="Life Archives">生命档案</h1>
     <p id="edition"></p>
-    <a href="./">进入三维中庭　↗</a>
+    <a href="./" data-en="Enter the 3D atrium ↗">进入三维中庭　↗</a>
     <div id="records"></div>
     <div class="credits"><span data-en="The atrium, the blueprint animation and the overhead particle shower are based on ">本站的中庭、蓝图入场动画和顶部喷口落下的粒子雨，均基于 Brice Deguigne 的作品 </span><a href="https://www.bricelab.dev/" target="_blank" rel="noopener">Bricelab</a><span data-en=" by Brice Deguigne. For this tribute, we added six interactive character portraits rendered with 3D Gaussian Splatting."> 的设计。本站为《流浪地球》新增了六份用三维高斯泼溅（3DGS）呈现的互动人物肖像。</span> <a href="https://webgpu.com/showcase/bricelab-webgpu-concrete-atrium/" target="_blank" rel="noopener" data-en="Original showcase ↗">原作展示 ↗</a></div>
   </article>
 </section>
-<main id="lab" aria-label="生命档案" inert aria-busy="true">
-  <canvas id="viewport" tabindex="0" aria-label="三维粒子显示器。轻触标志显示肖像，拖动场景移动视角，滚轮或双指缩放。"></canvas>
+<main id="lab" aria-label="生命档案" data-en-label="Archives" inert aria-busy="true">
+  <canvas id="viewport" tabindex="0" aria-label="三维粒子显示器。轻触标志显示肖像，拖动场景移动视角，滚轮或双指缩放。" data-en-label="3D particle display. Tap an emblem for a portrait, drag to look around, scroll or pinch to zoom."></canvas>
   <div class="vignette"></div><div class="grain"></div>
   <header>
-    <nav class="sections" aria-label="导航">
+    <nav class="sections" aria-label="导航" data-en-label="Navigation">
       <small>[ NAV ]</small>
-      <button id="archive" title="展开或收起人物索引" aria-controls="index" aria-expanded="true">生命档案<svg viewBox="0 0 14 14" aria-hidden="true"><path d="m4 2 5 5-5 5"/></svg></button>
-      <button id="about" aria-haspopup="dialog">研究所</button>
-      <button id="broadcast" aria-haspopup="dialog">中庭新闻</button>
-      <button id="guide" aria-label="操作指南">操作指南</button>
+      <button id="archive" title="展开或收起人物索引" data-en-title="Toggle character index" aria-controls="index" aria-expanded="true" data-en="Archives">生命档案<svg viewBox="0 0 14 14" aria-hidden="true"><path d="m4 2 5 5-5 5"/></svg></button>
+      <button id="about" aria-haspopup="dialog" data-en="Institute">研究所</button>
+      <button id="broadcast" aria-haspopup="dialog" data-en="News">中庭新闻</button>
+      <button id="guide" aria-label="操作指南" data-en-label="Guide" data-en="Guide">操作指南</button>
       <a class="rednote" href="https://www.rednote.com/user/profile/617e31bd00000000020255bf"
-         target="_blank" rel="noopener noreferrer" aria-label="小红书 · 查看作者主页（新标签页）">
+         target="_blank" rel="noopener noreferrer" aria-label="小红书 · 查看作者主页（新标签页）" data-en-label="RedNote · Creator profile (opens in a new tab)" data-en="RedNote">
         小红书<svg aria-hidden="true"><use href="#more"/></svg>
-        <span aria-hidden="true">MOSS 也在蹲球3</span>
+        <span aria-hidden="true" data-en="MOSS is waiting for Part 3 too">MOSS 也在蹲球3</span>
       </a>
     </nav>
     <nav id="index" class="panel" aria-labelledby="archive">
-      <small>人物索引 <span id="cast-total"></span></small>
+      <small data-en="Characters">人物索引 <span id="cast-total"></span></small>
       <div id="people"></div>
     </nav>
     <div class="identity">
-      <h1><button class="brand" aria-label="中国科学院数字生命研究所" title="研究所沿革">
+      <h1><button class="brand" aria-label="中国科学院数字生命研究所" data-en-label="Institute of Digital Life, Chinese Academy of Sciences" title="研究所沿革" data-en-title="Institute history and credits">
         <span class="sigil"></span><span class="lettering"></span>
       </button></h1>
-      <button id="film" title="流浪地球 · 切换 1 / 2 并调出电影标志" aria-label="流浪地球电影标志，切换第一部和第二部">
+      <button id="film" title="流浪地球 · 切换 1 / 2 并调出电影标志" data-en-title="The Wandering Earth · Switch films and display the emblem" aria-label="流浪地球电影标志，切换第一部和第二部" data-en-label="The Wandering Earth · Toggle between films I and II">
         <svg viewBox="0 0 612 372" aria-hidden="true">
           <image href="assets/film.svg" width="460" height="372"/>
           <path id="chapter" transform="translate(425 135) scale(1.38)" fill="#ff9c60"/>
         </svg>
         <span>THE WANDERING EARTH</span>
       </button>
-      <button id="plan" aria-label="蓝图模式" aria-pressed="false" title="蓝图模式">
+      <button id="plan" aria-label="蓝图模式" data-en-label="Blueprint" aria-pressed="false" title="蓝图模式" data-en-title="Blueprint">
         <span>蓝图模式</span><svg><use href="#arrow"/></svg>
       </button>
     </div>
-    <button id="release" class="panel" aria-pressed="false" title="投影上映倒计时">
-      <span class="release-title">流浪地球<b>3</b><span id="release-detail"> · 上部上映倒计时</span></span>
+    <button id="release" class="panel" aria-pressed="false" title="投影上映倒计时" data-en-title="Project the countdown">
+      <span class="release-title" data-en="TWE ">流浪地球<b>3</b><span id="release-detail" data-en=" · Part I countdown"> · 上部上映倒计时</span></span>
       <time id="timer" role="timer">-- 天 --:--:--</time>
       <span class="project"><span id="project-label">投影</span><svg><use href="#arrow"/></svg></span>
     </button>
   </header>
-  <section id="bio" hidden class="panel" aria-label="生命档案" aria-live="polite">
+  <section id="bio" hidden class="panel" aria-label="生命档案" data-en-label="Archives" aria-live="polite">
     <div class="tags"><span id="role"></span><span id="year"></span></div>
     <h2 id="name"></h2><div id="latin"></div>
     <div class="actions">
       <button id="form">显示肖像</button>
-      <button id="advance">下一标志<svg><use href="#arrow"/></svg></button>
-      <button id="open" hidden aria-haspopup="dialog"><svg><use href="#arrow"/></svg>查看档案</button>
+      <button id="advance" data-en="Next emblem">下一标志<svg><use href="#arrow"/></svg></button>
+      <button id="open" data-en="Open file" hidden aria-haspopup="dialog"><svg><use href="#arrow"/></svg>查看档案</button>
     </div>
   </section>
   <div class="load" hidden>
     <span id="status" role="status"></span>
-    <progress id="transfer" aria-label="肖像读取进度" max="1"></progress>
-    <button id="retry" hidden>重试</button>
+    <progress id="transfer" aria-label="肖像读取进度" data-en-label="Portrait loading progress" max="1"></progress>
+    <button id="retry" hidden data-en="Retry">重试</button>
   </div>
   <div id="discovery-note" class="panel" hidden role="status"></div>
   <footer>
     <div class="discover-stack">
-      <div id="segments" class="panel" role="group" aria-label="物理典故清单"></div>
-      <button id="discover" class="panel" aria-haspopup="dialog" aria-controls="journal" title="场景互动 · 查看已触发的彩蛋">
+      <div id="segments" class="panel" role="group" aria-label="物理典故清单" data-en-label="Physics experiments"></div>
+      <button id="discover" class="panel" aria-haspopup="dialog" aria-controls="journal" title="场景互动 · 查看已触发的彩蛋" data-en-title="View discoveries">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8V3h5m8 0h5v5M3 16v5h5m8 0h5v-5M12 6l2 4 4 2-4 2-2 4-2-4-4-2 4-2Z"/></svg>
-        <span>场景互动</span><output aria-live="polite"></output>
-        <small>探索中庭 · 查看记录 ↗</small>
+        <span data-en="Discover">场景互动</span><output aria-live="polite"></output>
+        <small data-en="View log ↗">探索中庭 · 查看记录 ↗</small>
       </button>
     </div>
     <div class="tools">
-      <button id="sound" aria-label="开启声音" title="开启声音" aria-pressed="false">
+      <button type="button" class="language"><svg aria-hidden="true"><use href="#globe"/></svg><span></span></button>
+      <button id="sound" aria-label="开启声音" data-en-label="Sound on" title="开启声音" data-en-title="Sound on" aria-pressed="false">
         <i></i><i></i><i></i><i></i><i></i>
       </button>
-      <button id="expand" aria-label="全屏" title="全屏"><svg><use href="#fullscreen"/></svg></button>
-      <button id="home" title="复位视角 (R)" aria-label="复位视角"><svg><use href="#reset"/></svg></button>
-      <button id="overview" title="中庭全景 (V)" aria-pressed="false" aria-label="中庭全景 (V)">
+      <button id="expand" aria-label="全屏" data-en-label="Full screen" title="全屏" data-en-title="Full screen"><svg><use href="#fullscreen"/></svg></button>
+      <button id="home" title="复位视角 (R)" data-en-title="Reset view (R)" aria-label="复位视角" data-en-label="Reset view"><svg><use href="#reset"/></svg></button>
+      <button id="overview" title="中庭全景 (V)" data-en-title="Overview (V)" aria-pressed="false" aria-label="中庭全景 (V)" data-en-label="Overview (V)">
         <svg viewBox="0 0 24 24"><path d="m2 8 10-5 10 5-10 5zM2 12l10 5 10-5M2 16l10 5 10-5"/></svg><span>中庭全景</span>
       </button>
     </div>
     <div class="pager panel">
-      <button id="prev" aria-label="上一份档案" title="上一份档案 (←)"><svg><use href="#arrow"/></svg></button>
+      <button id="prev" aria-label="上一份档案" data-en-label="Previous file" title="上一份档案 (←)" data-en-title="Previous file (←)"><svg><use href="#arrow"/></svg></button>
       <output id="now">01</output><span>/</span><span id="total"></span>
-      <button id="next" aria-label="下一份档案" title="下一份档案 (→)"><svg><use href="#arrow"/></svg></button>
+      <button id="next" aria-label="下一份档案" data-en-label="Next file" title="下一份档案 (→)" data-en-title="Next file (→)"><svg><use href="#arrow"/></svg></button>
     </div>
     <div class="telemetry">
-      <span class="rate" title="每秒渲染帧数"><b id="fps">--</b> FPS</span>
-      <div class="coordinates"><span id="xy">X 0.500 · Y 0.500</span><span id="clock"></span><span>北京</span></div>
+      <span class="rate" title="每秒渲染帧数" data-en-title="Frames per second"><b id="fps">--</b> FPS</span>
+      <div class="coordinates"><span id="xy">X 0.500 · Y 0.500</span><span id="clock"></span><span data-en="Beijing">北京</span></div>
     </div>
   </footer>
   <div class="entry" hidden>
-    <button id="hold" aria-label="长按进入实验室">
+    <button id="hold" aria-label="长按进入实验室" data-en-label="Hold to enter the lab">
       <svg class="hold-cube"><use href="#cube"/></svg>
-      <strong>长按进入实验室</strong><span>或按住空格键</span><i></i>
+      <strong data-en="Hold to enter the lab">长按进入实验室</strong><span data-en="or hold Space">或按住空格键</span><i></i>
     </button>
   </div>
   <dialog id="file">
-    <div class="sheet-top"><span>生命档案 &nbsp; / &nbsp; <b id="file-id"></b></span><button data-close aria-label="关闭档案"><svg><use href="#cross"/></svg></button></div>
+    <div class="sheet-top"><span data-en="Archives  /  ">生命档案 &nbsp; / &nbsp; <b id="file-id"></b></span><button data-close aria-label="关闭档案" data-en-label="Close file"><svg><use href="#cross"/></svg></button></div>
     <h2 id="file-name"></h2><div id="file-role"></div>
     <div class="data"><span id="file-year"></span><span id="event"></span></div>
     <p id="file-intro"></p><p id="story"></p>
     <div class="technical"><span>3DGS &nbsp; / &nbsp; <b id="count"></b> SPLATS</span><span id="file-film"></span></div>
-    <small>《流浪地球》系列电影纪念站 · 虚构档案</small>
+    <small data-en="The Wandering Earth · Fictional archive">《流浪地球》系列电影纪念站 · 虚构档案</small>
   </dialog>
   <dialog id="institute">
-    <div class="sheet-top">数字生命研究所 · 所史档案<button data-close aria-label="关闭所史"><svg><use href="#cross"/></svg></button></div>
-    <div class="marks"><img src="assets/idlc.svg" alt="中国科学院数字生命研究所"><img src="assets/quantum.svg" alt="智能量子计算机重点实验室"><img src="assets/550w.svg" alt="550W"></div>
-    <h3>2032　北京 · 顾问补充设定</h3>
-    <p>太阳危机迫近。约二十名来自神经科学和人工智能领域的研究者聚到一起。他们试图回答一个问题，如果地球不再适合生存，人的意识能否在计算机里延续？</p>
-    <h3>2041　数字生命计划遭禁 · 顾问补充设定</h3>
-    <p>《禁止生命数字化条例》出台，数字生命项目终止。原团队部分成员转向智能量子计算机研究。</p>
-    <h3>2058　两分钟以外</h3>
-    <p>在 550A 中，图丫丫每次运行只能维持约两分钟。图恒宇把她的数字生命卡接入 550W，希望女儿能够拥有完整的一生。</p>
+    <div class="sheet-top" data-en="Digital Life Lab · History">数字生命研究所 · 所史档案<button data-close aria-label="关闭所史" data-en-label="Close history"><svg><use href="#cross"/></svg></button></div>
+    <div class="marks"><img src="assets/idlc.svg" alt="中国科学院数字生命研究所" data-en-alt="Institute of Digital Life, Chinese Academy of Sciences"><img src="assets/quantum.svg" alt="智能量子计算机重点实验室" data-en-alt="Key Laboratory of Intelligent Quantum Computing"><img src="assets/550w.svg" alt="550W"></div>
+    <h3 data-en="2032 · Beijing · From the film advisers">2032　北京 · 顾问补充设定</h3>
+    <p data-en="As the solar crisis draws near, some twenty neuroscientists and AI researchers come together. If Earth can no longer sustain us, could human consciousness live on inside a computer?">太阳危机迫近。约二十名来自神经科学和人工智能领域的研究者聚到一起。他们试图回答一个问题，如果地球不再适合生存，人的意识能否在计算机里延续？</p>
+    <h3 data-en="2041 · The ban · From the film advisers">2041　数字生命计划遭禁 · 顾问补充设定</h3>
+    <p data-en="A law banning the digitization of life brings the Digital Life Project to a halt. Several members of the team turn to intelligent quantum computing.">《禁止生命数字化条例》出台，数字生命项目终止。原团队部分成员转向智能量子计算机研究。</p>
+    <h3 data-en="2058 · Beyond two minutes">2058　两分钟以外</h3>
+    <p data-en="On the 550A, Tu Yaya can live for only two minutes at a time. Tu Hengyu connects her digital life card to the 550W, hoping to give his daughter a full lifetime.">在 550A 中，图丫丫每次运行只能维持约两分钟。图恒宇把她的数字生命卡接入 550W，希望女儿能够拥有完整的一生。</p>
     <h3 data-en="Design credits">设计来源与致谢</h3>
     <p><span data-en="The atrium, the blueprint animation and the overhead particle shower are based on ">本站的中庭、蓝图入场动画和顶部喷口落下的粒子雨，均基于 Brice Deguigne 的作品 </span><a href="https://www.bricelab.dev/" target="_blank" rel="noopener">Bricelab</a><span data-en=" by Brice Deguigne. For this tribute, we added six interactive character portraits rendered with 3D Gaussian Splatting."> 的设计。本站为《流浪地球》新增了六份用三维高斯泼溅（3DGS）呈现的互动人物肖像。</span> <a href="https://webgpu.com/showcase/bricelab-webgpu-concrete-atrium/" target="_blank" rel="noopener" data-en="Original showcase ↗">原作展示 ↗</a></p>
     <div class="credits"><span data-en="A non-commercial fan tribute to The Wandering Earth.">《流浪地球》系列非商业纪念站。</span><br>
-      <a href="https://i.ifeng.com/c/8MoYlNPiVil" target="_blank" rel="noopener">世界观资料 ↗</a>　<a href="https://www.gcores.com/articles/162106" target="_blank" rel="noopener">电影美术设定 ↗</a><br>
-      标志来自<a href="https://tac.zaona.top/logo" target="_blank" rel="noopener">火种档案</a>，由 Zaona、terminator7211、琦琦参与修复。本站调整颜色、排版并制作三维粒子版本。<a href="https://creativecommons.org/licenses/by-nc/4.0/" target="_blank" rel="noopener">CC BY-NC 4.0</a><br>
-      奶牛猫改编自 <a href="https://poly.pizza/m/YvVobPlTlQ" target="_blank" rel="noopener">Cat · madtrollstudio</a>（<a href="https://creativecommons.org/licenses/by/3.0/" target="_blank" rel="noopener">CC BY 3.0</a>），本站调整比例、毛色和动作。<br>
-      工作人员采用原创白模，骨架和动作来自 <a href="https://tevy.dev/models/casual-walker" target="_blank" rel="noopener">tevy · Casual Walker</a>（CC0）。屏幕海岸线来自 <a href="https://www.naturalearthdata.com/" target="_blank" rel="noopener">Natural Earth</a>，节点和数值为虚构演示。
+      <a href="https://i.ifeng.com/c/8MoYlNPiVil" target="_blank" rel="noopener" data-en="Film lore ↗">世界观资料 ↗</a>　<a href="https://www.gcores.com/articles/162106" target="_blank" rel="noopener" data-en="Production design ↗">电影美术设定 ↗</a><br>
+      <span data-en="Emblems from ">标志来自</span><a href="https://tac.zaona.top/logo" target="_blank" rel="noopener" data-en="TAC Archive">火种档案</a><span data-en=", restored by Zaona, terminator7211 and Qiqi. Colors and layout adapted for 3D particles. ">，由 Zaona、terminator7211、琦琦参与修复。本站调整颜色、排版并制作三维粒子版本。</span><a href="https://creativecommons.org/licenses/by-nc/4.0/" target="_blank" rel="noopener">CC BY-NC 4.0</a><br>
+      <span data-en="Tuxedo cat adapted from ">奶牛猫改编自 </span><a href="https://poly.pizza/m/YvVobPlTlQ" target="_blank" rel="noopener">Cat · madtrollstudio</a><span data-en=" (">（</span><a href="https://creativecommons.org/licenses/by/3.0/" target="_blank" rel="noopener">CC BY 3.0</a><span data-en=") with new proportions, coat and animation.">），本站调整比例、毛色和动作。</span><br>
+      <span data-en="Staff models use the rig and motion from ">工作人员采用原创白模，骨架和动作来自 </span><a href="https://tevy.dev/models/casual-walker" target="_blank" rel="noopener">tevy · Casual Walker</a><span data-en=" (CC0). Coastlines by ">（CC0）。屏幕海岸线来自 </span><a href="https://www.naturalearthdata.com/" target="_blank" rel="noopener">Natural Earth</a><span data-en=". Nodes and values are fictional.">，节点和数值为虚构演示。</span>
     </div>
   </dialog>
-  <dialog id="news" aria-label="中庭新闻">
-    <div class="sheet-top">中庭新闻　/　电影设定改编<button data-close aria-label="关闭新闻"><svg><use href="#cross"/></svg></button></div>
-    <div class="channels" role="group" aria-label="选择频道"></div>
-    <div class="dispatches" tabindex="0" aria-label="新闻稿"></div>
+  <dialog id="news" aria-label="中庭新闻" data-en-label="News">
+    <div class="sheet-top" data-en="Atrium news / Fictional dispatches">中庭新闻　/　电影设定改编<button data-close aria-label="关闭新闻" data-en-label="Close news"><svg><use href="#cross"/></svg></button></div>
+    <div class="channels" role="group" aria-label="选择频道" data-en-label="Choose a channel"></div>
+    <div class="dispatches" tabindex="0" aria-label="新闻稿" data-en-label="Dispatches"></div>
   </dialog>
-  <dialog id="journal" aria-label="场景互动记录">
-    <div class="sheet-top">物理典故　/　已触发 <b></b><button data-close aria-label="关闭互动记录"><svg><use href="#cross"/></svg></button></div>
-    <progress aria-label="互动发现进度" max="1"></progress>
+  <dialog id="journal" aria-label="场景互动记录" data-en-label="Discovery log">
+    <div class="sheet-top" data-en="Physics / Discovered ">物理典故　/　已触发 <b></b><button data-close aria-label="关闭互动记录" data-en-label="Close discovery log"><svg><use href="#cross"/></svg></button></div>
+    <progress aria-label="互动发现进度" data-en-label="Discovery progress" max="1"></progress>
     <p></p>
     <ol></ol>
   </dialog>
   <dialog id="help">
-    <div class="sheet-top">操作指南<button data-close aria-label="关闭指南"><svg><use href="#cross"/></svg></button></div>
+    <div class="sheet-top" data-en="Guide">操作指南<button data-close aria-label="关闭指南" data-en-label="Close guide"><svg><use href="#cross"/></svg></button></div>
     <dl>
-      <dt>生命档案</dt><dd>展开或收起人物索引，选择姓名调阅肖像</dd>
-      <dt>轻触标志</dt><dd>显现当前人物，点选姓名可切换</dd>
-      <dt>轻触流浪地球片名</dt><dd>切回电影标志，在第一部与第二部之间变换数字</dd>
-      <dt>上映倒计时</dt><dd>投影《流浪地球3》上部上映倒计时，再点一次返回。计至北京时间 <span id="release-day"></span> 零点，表示上映日开始。具体场次以影院排片为准。</dd>
-      <dt>下一标志</dt><dd>提前切换，颗粒重组为下一枚标志</dd>
-      <dt>中庭新闻</dt><dd>同步阅读两块屏幕，选择频道翻阅往期报道</dd>
-      <dt>轻拂标志或肖像</dt><dd>拨动经过的颗粒</dd>
-      <dt>场景互动</dt><dd>共七项。播放时显示名称。首次触发后，粒子抵达计数器即解锁。鼠标移入或触屏按住清单可回看名称。点击已解锁名称查看原理。刷新后进度清零。</dd>
-      <dt>主显示器</dt><dd>悬停或按住中央投影查看标注，移至标注按钮可继续操作。</dd>
-      <dt>掠过环境</dt><dd>吹动枝叶、激起涟漪</dd>
-      <dt>拖动场景或肖像</dt><dd>左右环视中庭，上下调整机位</dd>
-      <dt>滚轮 / 双指</dt><dd>拉近平视，拉远仰视</dd>
-      <dt>← &nbsp; →</dt><dd>切换人物</dd>
-      <dt>V</dt><dd>切换六层全景与投影视角</dd>
-      <dt>R</dt><dd>复位视角</dd>
-      <dt>空格键</dt><dd>按住预览蓝图，松开重建</dd>
+      <dt data-en="Archives">生命档案</dt><dd data-en="Toggle the character index. Pick a name to see a portrait.">展开或收起人物索引，选择姓名调阅肖像</dd>
+      <dt data-en="Tap an emblem">轻触标志</dt><dd data-en="Reveal the current portrait. Choose another name to switch.">显现当前人物，点选姓名可切换</dd>
+      <dt data-en="Tap the film title">轻触流浪地球片名</dt><dd data-en="Return to the film emblem and toggle between films I and II.">切回电影标志，在第一部与第二部之间变换数字</dd>
+      <dt data-en="Countdown">上映倒计时</dt><dd data-en="Project the countdown to The Wandering Earth III, Part I. Tap again to return. The clock stops at midnight Beijing time as ">投影《流浪地球3》上部上映倒计时，再点一次返回。计至北京时间 <span id="release-day"></span><span data-en=" begins. Check local listings for showtimes."> 零点，表示上映日开始。具体场次以影院排片为准。</span></dd>
+      <dt data-en="Next emblem">下一标志</dt><dd data-en="Regroup the particles into the next emblem.">提前切换，颗粒重组为下一枚标志</dd>
+      <dt data-en="News">中庭新闻</dt><dd data-en="Read both live feeds or choose a channel to browse past stories.">同步阅读两块屏幕，选择频道翻阅往期报道</dd>
+      <dt data-en="Brush a projection">轻拂标志或肖像</dt><dd data-en="Move the particles under your pointer.">拨动经过的颗粒</dd>
+      <dt data-en="Discover">场景互动</dt><dd data-en="Find seven experiments. Each name appears as it plays and unlocks when the particles reach the counter. Hover over the list or hold it on a touchscreen to see the names again. Select one to learn more. Reloading resets progress.">共七项。播放时显示名称。首次触发后，粒子抵达计数器即解锁。鼠标移入或触屏按住清单可回看名称。点击已解锁名称查看原理。刷新后进度清零。</dd>
+      <dt data-en="Projector">主显示器</dt><dd data-en="Hover or hold over the projection to reveal its controls. Move onto a button to use it.">悬停或按住中央投影查看标注，移至标注按钮可继续操作。</dd>
+      <dt data-en="Brush the room">掠过环境</dt><dd data-en="Stir leaves and send ripples across the floor.">吹动枝叶、激起涟漪</dd>
+      <dt data-en="Drag the scene">拖动场景或肖像</dt><dd data-en="Look around the atrium or adjust the camera height.">左右环视中庭，上下调整机位</dd>
+      <dt data-en="Scroll or pinch">滚轮 / 双指</dt><dd data-en="Zoom in to eye level or pull back to look up.">拉近平视，拉远仰视</dd>
+      <dt>← &nbsp; →</dt><dd data-en="Switch characters.">切换人物</dd>
+      <dt>V</dt><dd data-en="Switch between the six-floor overview and the projector.">切换六层全景与投影视角</dd>
+      <dt>R</dt><dd data-en="Reset view">复位视角</dd>
+      <dt data-en="Space">空格键</dt><dd data-en="Hold to preview the blueprint. Release to rebuild the atrium.">按住预览蓝图，松开重建</dd>
     </dl>
   </dialog>
-  <div id="graphics" role="status" hidden>正在恢复三维显示 <button id="resume">重新加载</button></div>
+  <div id="graphics" role="status" hidden data-en="Restoring 3D graphics ">正在恢复三维显示 <button id="resume" data-en="Reload">重新加载</button></div>
 </main>
 </body>
 </html>

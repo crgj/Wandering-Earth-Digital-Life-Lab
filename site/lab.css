@@ -565,3 +565,48 @@ header,footer{left:max(var(--edge),env(safe-area-inset-left));right:max(var(--ed
 }
 @media(max-width:400px){.tools,.pager{gap:.3em}#release-detail{display:none}}
 @media(max-width:345px){.pager span,.pager #total{display:none}}
+
+.language,.tools .language{gap:.35em;width:auto;min-width:3.3em;color:var(--cyan);letter-spacing:.045em;font:600 12px var(--sans)}
+.language svg,.tools .language svg{width:1.32em;height:1.32em}
+#reader .language{float:right;min-height:32px;margin-left:12px}
+@media(max-width:480px){
+  .tools{gap:.48em}
+  .tools .language{font-size:11px}
+  .tools .language svg{display:none}
+  .tools .language{min-width:28px}
+}
+@media(max-width:380px){.telemetry{display:none}}
+/* Latin names need room alongside the portrait and the role, especially on phones. */
+:lang(en) #people .person{grid-template-columns:6.8em 1.82em 5.25em 1em;column-gap:.44em}
+:lang(en) #people :is(.person-name,.person-identity){letter-spacing:0}
+:lang(en) #latin{display:none}
+:lang(en) #bio #name{white-space:normal;font-size:min(2.4vw,5.2vh,64px);line-height:1.15;letter-spacing:.015em}
+:lang(en) #bio.emblem #name{font-size:min(1.92vw,4.2vh,55px);text-wrap:balance}
+:lang(en) .actions{gap:.72em}
+:lang(en) #segments button,:lang(en) .channels button{letter-spacing:0}
+:lang(en) #file-name{font-size:clamp(23px,5vw,40px)}
+:lang(en) .sheet-top{letter-spacing:.05em}
+@media(max-width:900px) and (orientation:landscape){
+  :lang(en) header{--nav-gap:20px}
+  :lang(en) #people .person{font-size:10px;padding-left:1.75em}
+  :lang(en) .sections :is(button,a){letter-spacing:.025em}
+}
+@media(max-width:720px) and (orientation:landscape){
+  :lang(en) #people .person{grid-template-columns:6.6em 1.82em 5em;column-gap:.2em}
+  :lang(en) #people .edition{display:none}
+  :lang(en) #film{left:56%}
+}
+@media(max-aspect-ratio:1/1){
+  :lang(en) #people .person{font-size:clamp(9.5px,2.72vw,16px);grid-template-columns:6.65em 2.15em .87em;column-gap:.21em}
+  :lang(en) #bio #name,:lang(en) #bio.emblem #name{font-size:min(4.4vw,3.2dvh,30px);max-width:44vw}
+  :lang(en) #bio{column-gap:3px}
+  :lang(en) #bio .actions button{font-size:clamp(10px,2.65vw,13px);letter-spacing:.015em}
+  :lang(en) #release-detail{display:none}
+  :lang(en) .sections :is(button,a){letter-spacing:.03em}
+}
+@media(max-width:359px){
+  :lang(en) #people .person{grid-template-columns:6.65em 2.15em}
+  :lang(en) #people .edition{display:none}
+  :lang(en) #plan{font-size:10px;gap:3px;padding:.5em}
+  :lang(en) .sections :is(button,a){font-size:10px}
+}

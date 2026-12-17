@@ -1,3 +1,4 @@
+import {t} from './locale.js';
 import {portraitThumb} from './menu.js';
 import {archives,number} from './archives.js';
 import {channels} from './news.js';
@@ -13,14 +14,14 @@ export function textArchive(root,doc=document){
     const entry=element('details');
     entry.open=open;
     const title=element('summary',label);
-    if(file)title.append(portraitThumb(file,doc),element('small',file.identity+'　《'+file.film+'》'));
+    if(file)title.append(portraitThumb(file,doc),element('small',file.identity+t('　《'+file.film+'》',' · '+file.film)));
     entry.append(title,...paragraphs.map(p=>element('p',p)));
     root.append(entry);
   }
   archives.forEach((file,i)=>{
     row(number(i)+'　'+file.name,[file.year+'　'+file.role,file.intro,file.event,file.story],i===0,file);
   });
-  root.append(element('p','以下为电影设定改编的虚构新闻，包含两部影片的剧情。'));
+  root.append(element('p',t('以下为电影设定改编的虚构新闻，包含两部影片的剧情。','These fictional dispatches contain spoilers for both films.')));
   for(const channel of Object.values(channels)){
     root.append(element('h2',channel.name));
     for(const {headline,body} of channel.stories)row(headline,[body]);

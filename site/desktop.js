@@ -1,3 +1,4 @@
+import {t as translate} from './locale.js';
 import {molecule} from './physics.js';
 // A local, fictional workstation. The display has no access to the host OS.
 export function workstation(g,w,h,terminal,seconds){
@@ -27,21 +28,21 @@ export function workstation(g,w,h,terminal,seconds){
     box(cx+(x-1)*s*1.1,cy+(y-1)*s*1.1,s,s,['#ff7343','#91ec4a','#1eb4ff','#ffd548'][i]);
   }
   const step=tall?126:94;
-  ['计算机','生命档案','回收站'].forEach((name,i)=>{
+  translate(['计算机','生命档案','回收站'],['PC','Files','Bin']).forEach((name,i)=>{
     const x=33,y=25+step*i;
     box(x,y,51,39,'#effbff');box(x+4,y+4,43,29,i===1?'#ffd36b':'#2169bc');
     box(x+13,y+40,24,5,'#daeff9');label(name,x-12,y+72,19);
   });
   const task=tall?74:46;
   box(0,h-task,w,task,'#0753dd');box(0,h-task,136,task,'#309336');
-  label('▦ 开始',16,h-task*.3,26);
+  label(translate('▦ 开始','▦ Start'),16,h-task*.3,26);
   label('550W',w-104,h-task*.3,25);
   if(!terminal&&seconds>=.92){
     const t=seconds-.92,width=tall?458:1064,height=tall?555:282;
     const x=(w-width)/2,y=tall?h*.38:(h-height)*.29,mid=w/2;
     box(x-4,y-4,width+8,height+8,'#afdcff');
     box(x,y,width,height,'#051529');box(x,y,width,54,'#113fa2');
-    label('550W    麦克斯韦妖',x+18,y+39,34);
+    label(translate('550W    麦克斯韦妖','550W   Maxwell’s demon'),x+18,y+39,34);
     label('×',x+width-46,y+40,36);
     const top=y+67,bottom=y+height-56;
     box(x,top,width/2,bottom-top,'#092f56');
@@ -54,9 +55,9 @@ export function workstation(g,w,h,terminal,seconds){
       g.fillStyle=q.fast?'#ff9960':'#6dcaff';
       g.beginPath();g.arc(px,py,tall?12:11,0,2*Math.PI);g.fill();
     }
-    label('慢  −',x+20,bottom+39,30,'#88d9ff');
-    label('快  +',x+width-100,bottom+39,30,'#ffbe82');
-    label(t>2?'完成':'分选',mid-28,bottom+39,28);
+    label(translate('慢  −','Slow −'),x+20,bottom+39,30,'#88d9ff');
+    label(translate('快  +','Fast +'),x+width-100,bottom+39,30,'#ffbe82');
+    label(t>2?translate('完成','Done'):translate('分选','Sort'),mid-28,bottom+39,28);
   }
   if(terminal){
     const width=tall?432:914,height=tall?411:276,x=(w-width)*.5,y=h*.44-height/2;

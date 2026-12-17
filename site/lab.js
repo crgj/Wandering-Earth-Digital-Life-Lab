@@ -1,3 +1,4 @@
+import {onLanguageChange,t} from './locale.js';
 import {discoveryPanel} from './exhibits.js';
 import {archiveMenu,personButton,portraitThumb} from './menu.js';
 import {projector,timeLeft,releaseDate,releaseISO} from './countdown.js';
@@ -31,20 +32,35 @@ let menu,selected=0,displayed=-1,isLogo=true,markIndex=0;
 function annotate(){
   const mark=emblems[markIndex];
   const countdown=projection.active;
-  const caption=countdown?{name:'流浪地球3',latin:'THE WANDERING EARTH III',role:released?'上部 · 上映日已到':'上部 · 上映倒计时',year:releaseDay}:isLogo?{...mark,role:'标志档案',year:number(markIndex)+' / '+number(emblems.length-1)}:archives[displayed];
+  const caption=countdown?{
+    name:t('流浪地球3','The Wandering Earth III'),latin:'THE WANDERING EARTH III',
+    role:released?t('上部 · 上映日已到','Part I · Release day'):t('上部 · 上映倒计时','Part I · Countdown'),year:releaseDay
+  }:isLogo?{
+    ...mark,name:t(mark.name,mark.name==='550W'?'550W':mark.latin),role:t('标志档案','Emblem'),
+    year:number(markIndex)+' / '+number(emblems.length-1)
+  }:archives[displayed];
   for(const key of ['name','latin','year'])text(key,caption[key]);
   text('role',caption.identity??caption.role);
   if(!isLogo&&!countdown)$('name').append(portraitThumb(caption));
   $('bio').classList.toggle('emblem',isLogo||countdown);
-  $('bio').setAttribute('aria-label',countdown?caption.role:isLogo?'标志全息投影':'生命档案');
+  $('bio').setAttribute('aria-label',countdown?caption.role:isLogo?t('标志全息投影','Emblem projection'):t('生命档案','Life archives'));
   $('advance').hidden=countdown||!isLogo;
   $('open').hidden=countdown||isLogo;
   $('release').setAttribute('aria-pressed',String(countdown));
-  text('project-label',countdown?'收起':'投影');
-  $('release').title=(countdown?'收起':'投影')+(released?'电影标志':'上映倒计时')+' · 《流浪地球3》上部 · 北京时间 '+releaseDay+' 零点';
-  text('form',countdown?(projection.previousLogo?'返回标志':'返回肖像'):isLogo?'显示肖像':'显示标志');
+  text('project-label',countdown?t('收起','Close'):t('投影','Project'));
+  $('release').title=t((countdown?'收起':'投影')+(released?'电影标志':'上映倒计时')+' · 《流浪地球3》上部 · 北京时间 '+releaseDay+' 零点',
+    (countdown?'Close':'Project')+(released?' film emblem':' countdown')+' · The Wandering Earth III, Part I · '+releaseDay+' at 00:00 Beijing time');
+  text('form',t(countdown?(projection.previousLogo?'返回标志':'返回肖像'):isLogo?'显示肖像':'显示标志',
+    countdown?'Back':isLogo?'Portrait':'Emblem'));
   $('bio').hidden=false;
   if(!lab.inert&&!reduced.matches)$('bio').animate([{opacity:.12,translate:'12px 0'},{opacity:1,translate:'0 0'}],{duration:420});
+}
+
+function renderFile(record){
+  for(const key of ['story','event'])text(key,record[key]);
+  for(const key of ['name','intro','role','year'])text('file-'+key,record[key]);
+  $('file-name').append(portraitThumb(record));
+  text('file-film',t('《'+record.film+'》',record.film));
 }
 
 function display(record,count){
@@ -52,12 +68,8 @@ function display(record,count){
   menu.current(displayed);
   $('people').style.setProperty('--row',displayed);
   $('people').classList.add('has-selection');
-  const serial='DLA – 0'+number(displayed);
-  for(const key of ['story','event'])text(key,record[key]);
-  for(const key of ['name','intro','role','year'])text('file-'+key,record[key]);
-  $('file-name').append(portraitThumb(record));
-  text('file-film','《'+record.film+'》');
-  text('file-id',serial);
+  renderFile(record);
+  text('file-id','DLA – 0'+number(displayed));
   text('count',count.toLocaleString('en-US'));
   text('now',number(displayed));
   for(const [i,button] of [...$('people').children].entries()){
@@ -118,10 +130,16 @@ export async function start(advance,reveal){
     },()=>controls.homeEye(displayed));
   $('home').onclick=controls.reset;
   $('overview').onclick=controls.toggleOverview;
+  function renderTransfer(){
+    if(notice.hidden)return;
+    const status=!$('retry').hidden?t('载入失败','Load failed'):
+      $('transfer').value===1?t('正在解码','Decoding'):t('正在载入','Loading');
+    text('status',archives[selected].label+' · '+status);
+  }
   const request=selectArchive((i,signal)=>fetchPortrait(archives[i],signal,renderer,fraction=>{
     if(signal.aborted||pending!==i)return;
     $('transfer').value=fraction;
-    if(fraction===1)text('status',archives[i].label+' · 正在解码');
+    if(fraction===1)renderTransfer();
   },profile),target=>{
     controls.reset();
     portrait.queue(target,true);
@@ -152,21 +170,20 @@ export async function start(advance,reveal){
       return;
     }
     pending=index;
-    const name=archives[index].label;
     $('people').children[index].setAttribute('aria-busy','true');
     $('retry').hidden=true;
     $('transfer').hidden=false;
     $('transfer').removeAttribute('value');
     notice.hidden=false;
-    text('status',name+' · 正在载入');
+    renderTransfer();
     request(index).catch(error=>{
       if(index!==pending)return;
       console.error(error);
       clearLoading();
       notice.hidden=false;
-      text('status',name+' · 载入失败');
       $('transfer').hidden=true;
       $('retry').hidden=false;
+      renderTransfer();
     });
   }
   annotate();
@@ -243,7 +260,7 @@ export async function start(advance,reveal){
     const enabled=$('sound').getAttribute('aria-pressed')!=='true';
     audio.switchAudio(enabled);
     $('sound').setAttribute('aria-pressed',String(enabled));
-    toggleTitle('sound',enabled?'关闭声音':'开启声音');
+    renderTools();
   };
   if(!document.fullscreenEnabled)$('expand').hidden=true;
   $('expand').onclick=async()=>{
@@ -253,7 +270,7 @@ export async function start(advance,reveal){
   document.addEventListener('fullscreenchange',()=>{
     const full=!!document.fullscreenElement;
     $('expand').querySelector('use').setAttribute('href',full?'#exit':'#fullscreen');
-    toggleTitle('expand',full?'退出全屏':'全屏');
+    renderTools();
   });
   lab.addEventListener('click',e=>{if(e.target.closest('button'))audio.chime()});
   canvas.addEventListener('click',()=>audio.chime(196));
@@ -261,6 +278,25 @@ export async function start(advance,reveal){
   // The first visit assembles the room automatically. A blueprint session
   // restores the reference's hold-to-enter interaction on demand.
   let planning=false,preview=false,holdStart=null;
+  function renderTools(){
+    const sound=$('sound').getAttribute('aria-pressed')==='true';
+    const overview=$('overview').getAttribute('aria-pressed')==='true';
+    toggleTitle('sound',sound?t('关闭声音','Mute'):t('开启声音','Sound on'));
+    toggleTitle('expand',document.fullscreenElement?t('退出全屏','Exit full screen'):t('全屏','Full screen'));
+    const view=overview?t('返回投影','Projector'):t('中庭全景','Overview');
+    const mode=planning?t('返回中庭','Atrium'):t('蓝图模式','Blueprint');
+    $('overview').querySelector('span').textContent=view;
+    $('plan').querySelector('span').textContent=mode;
+    toggleTitle('overview',view+' (V)');
+    toggleTitle('plan',mode);
+  }
+  onLanguageChange(()=>{
+    if(displayed>=0)renderFile(archives[displayed]);
+    renderTools();
+    renderTransfer();
+    showTime();
+    annotate();
+  });
   function stopHolding(){
     holdStart=null;
     $('hold').style.setProperty('--progress','0%');
@@ -273,8 +309,7 @@ export async function start(advance,reveal){
     entry.hidden=!enabled;
     lab.classList.toggle('planning',enabled);
     $('plan').setAttribute('aria-pressed',String(enabled));
-    $('plan').querySelector('span').textContent=enabled?'返回中庭':'蓝图模式';
-    toggleTitle('plan',enabled?'返回中庭':'蓝图模式');
+    renderTools();
   }
   $('plan').onclick=()=>plan(!planning);
   $('hold').onpointerdown=e=>{
@@ -317,8 +352,7 @@ export async function start(advance,reveal){
     const {yaw,overview}=controls.update(dt,displayed,build,$('file').open,reduced.matches,time);
     if($('overview').getAttribute('aria-pressed')!==String(overview)){
       $('overview').setAttribute('aria-pressed',String(overview));
-      $('overview').querySelector('span').textContent=overview?'返回投影':'中庭全景';
-      toggleTitle('overview',overview?'返回投影 (V)':'中庭全景 (V)');
+      renderTools();
     }
     const reading=!!document.querySelector('dialog[open]');
     const field=portrait.update(dt,camera,yaw,build,reduced.matches,reading,time);

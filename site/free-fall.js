@@ -1,3 +1,4 @@
+import {t as translate} from './locale.js';
 import * as T from 'three';
 import {jetY} from './dimensions.js';
 import {liveLayer} from './room-renderer.js';
@@ -193,7 +194,7 @@ export function fallExperiment(scene){
       large(m,t,fade);small(m,t,fade);
       if(plate){
         plate.userData.place(m.height,t<impact,camera,group.quaternion);
-        plate.userData.caption(t<impact?'同时释放':t<impact+1.49?'同时触台':'忽略空气阻力，加速度相同',
+        plate.userData.caption(t<impact?translate('同时释放','Released together'):t<impact+1.49?translate('同时触台','Landed together'):translate('忽略空气阻力，加速度相同','Equal acceleration without drag'),
           fade*(1-smooth(t,5.26,5.78)));
       }
     }

@@ -1,3 +1,4 @@
+import {language} from './locale.js';
 import {gravityGLSL} from './free-fall.js';
 import {clockGlyphs} from './countdown.js';
 import {countdownGLSL} from './lib/countdown-shader.js';
@@ -74,6 +75,7 @@ export async function createSculpture(scene,digit){
   atlas.needsUpdate=true;
   const cycle=carousel(),film=filmSequence();
   let last=-1;
+  let clockLanguage;
   const shared={gravityAge:{value:-1},clockAtlas:{value:null},remaining:{value:new T.Vector4()},timerBlend:{value:0},filmBlend:{value:0},logoAtlas:{value:atlas},logoFrame:{value:new T.Vector3(0,1,0)},
     fieldYaw:{value:0},fieldClock:{value:0},breeze:{value:new T.Vector4(5,5,0,0)}};
   const uniforms={...shared,formation:{value:1},heightPx:{value:720}};
@@ -139,7 +141,9 @@ export async function createSculpture(scene,digit){
     cycle.film(instant);
     film.next(instant);
   },update(dt,time,yaw,field,build,breeze,screenHeight,running,timer=0){
-    if(timer>0&&!shared.clockAtlas.value){
+    if(timer>0&&clockLanguage!==language){
+      clockLanguage=language;
+      shared.clockAtlas.value?.dispose();
       const texture=new T.DataTexture(clockGlyphs(sampleCanvas),512,96,T.RGBAFormat,T.FloatType);
       texture.needsUpdate=true;
       shared.clockAtlas.value=texture;

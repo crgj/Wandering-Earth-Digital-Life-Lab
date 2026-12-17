@@ -1,3 +1,4 @@
+import {onLanguageChange,t} from './locale.js';
 import {collectProgress} from './feedback.js';
 // Keep the experiment log for this page only. Reloading creates a fresh set.
 import {entries} from './experiments.js';
@@ -32,7 +33,7 @@ function experimentNotes(entry,open){
   math.loading='lazy';
   formula.append(math);
   const scene=el('p',entry.description);
-  scene.prepend(el('strong','中庭演示'));
+  scene.prepend(el('strong',t('中庭演示','In the atrium')));
   const refs=el('div','');
   refs.className='sources';
   for(const [label,url] of entry.sources){
@@ -44,7 +45,7 @@ function experimentNotes(entry,open){
   return notes;
 }
 
-export const slotLabel=(progress,e)=>progress.has(e.id)?e.title:'？？？？';
+export const slotLabel=(progress,e)=>progress.has(e.id)?e.title:t('？？？？','????');
 
 export function discoveryPanel(button,dialog){
   const log=discoveries(),counter=button.querySelector('output');
@@ -74,14 +75,15 @@ export function discoveryPanel(button,dialog){
       row.classList.toggle('active',unlocked);
       row.disabled=!unlocked;
       if(unlocked)row.setAttribute('aria-haspopup','dialog');
-      row.setAttribute('aria-label',serial(i+1)+' '+(unlocked?label:'未解锁'));
+      row.setAttribute('aria-label',serial(i+1)+' '+(unlocked?label:t('未解锁','Locked')));
     }
     counter.textContent=serial(progress.count)+' / '+serial(total);
-    button.setAttribute('aria-label','场景互动，已触发 '+progress.count+' 种，共 '+total+' 种');
+    button.setAttribute('aria-label',t('场景互动，已触发 '+progress.count+' 种，共 '+total+' 种','Discoveries, '+progress.count+' of '+total));
     dialog.querySelector('b').textContent=serial(progress.count)+' / '+serial(total);
     dialog.querySelector('progress').value=progress.count/total;
-    dialog.querySelector('p').textContent=progress.count===total?'七个物理典故已全部解锁。展开条目可查看实验原理，刷新后进度清零。':
-      '轻触场景，收集七个物理典故。展开已解锁的条目查看原理和公式。鼠标移入左侧清单或在手机上按住，可回看现场名称。刷新后进度清零。';
+    dialog.querySelector('p').textContent=progress.count===total
+      ?t('七个物理典故已全部解锁。展开条目可查看实验原理，刷新后进度清零。','All seven experiments unlocked. Expand an entry for details. Reloading resets progress.')
+      :t('轻触场景，收集七个物理典故。展开已解锁的条目查看原理和公式。鼠标移入左侧清单或在手机上按住，可回看现场名称。刷新后进度清零。','Tap objects to find seven experiments. Expand a discovery to explore the physics. Hover over the list or hold it on a touchscreen to see names again. Reloading resets progress.');
   }
   refresh();
   button.onclick=()=>openJournal();
@@ -107,7 +109,14 @@ export function discoveryPanel(button,dialog){
     chosen?.scrollIntoView({block:'nearest'});
   }
   const notice=document.getElementById('discovery-note');
-  let hide;
+  let hide,latest;
+  function renderNotice(){
+    notice.textContent=latest.title+' · '+latest.date+' · '+latest.topic+t('。点左侧清单查看原理。','. Open the discovery log to learn more.');
+  }
+  onLanguageChange(()=>{
+    refresh();
+    if(latest&&!notice.hidden)renderNotice();
+  });
   function discover(kind,reduced){
     const entry=entries.find(e=>e.id===kind);
     if(!entry)return;
@@ -122,7 +131,8 @@ export function discoveryPanel(button,dialog){
     refresh();
     notice.hidden=!reduced;
     if(reduced){
-      notice.textContent=entry.title+' · '+entry.date+' · '+entry.topic+'。点左侧清单查看原理。';
+      latest=entry;
+      renderNotice();
       hide=setTimeout(()=>{notice.hidden=true},5500);
       arrive();
       return {entry,first:false};

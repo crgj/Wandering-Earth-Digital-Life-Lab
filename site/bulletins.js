@@ -1,3 +1,4 @@
+import {onLanguageChange,t} from './locale.js';
 import {channels,onAir} from './news.js';
 
 // The reader uses the same clock as both displays. When browsing a
@@ -37,7 +38,9 @@ export function bulletinReader(dialog,button){
   }
   for(const channel of [undefined,...stations]){
     const item=document.createElement('button');
-    item.textContent=channel?.name??'正在播出';
+    const label=()=>item.textContent=channel?.name??t('正在播出','Live');
+    label();
+    onLanguageChange(label);
     item.onclick=()=>select(channel);
     filters.append(item);
   }
