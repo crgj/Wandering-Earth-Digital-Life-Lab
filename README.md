@@ -8,6 +8,12 @@ An unofficial Three.js fan project with six interactive Gaussian splat portraits
 
 本地 Three.js 生命档案站。场景、人物档案和六层中庭为非商业纪念创作。核查记录见[电影档期与计时](docs/上映倒计时.md)、[六份人物资料](docs/人物资料.md)、[研究所和中庭新闻](docs/研究所设定.md)及[七项物理实验](docs/物理学核查.md)。
 
+## 设计来源与致谢 · Design credits
+
+本站的混凝土中庭、从蓝图逐步构建建筑的入场动画，以及从顶部喷口落下并重组成图形的粒子雨，都基于 Brice Deguigne 的 [Bricelab](https://www.bricelab.dev/) 设计。早期参考的是 [WebGPU 的原作展示](https://webgpu.com/showcase/bricelab-webgpu-concrete-atrium/)。本站为《流浪地球》新增了六份可交互的三维高斯人物肖像、人物档案和七项物理实验。
+
+The concrete atrium, the animation that builds it from a blueprint and the overhead shower of particles that form different shapes are based on [Bricelab](https://www.bricelab.dev/) by Brice Deguigne. See the [original showcase](https://webgpu.com/showcase/bricelab-webgpu-concrete-atrium/). This tribute adds six interactive character portraits rendered with 3D Gaussian Splatting, their stories and seven physics experiments.
+
 ## 启动
 
 直接打开上方的在线体验链接即可进入。GitHub Pages 自动发布 `main` 分支的 `site/` 目录，更新网页文件后由 [GitHub Actions](https://github.com/crgj/Wandering-Earth-Digital-Life-Lab/actions/workflows/pages.yml) 部署。也可手动运行该工作流。
@@ -58,7 +64,7 @@ An unofficial Three.js fan project with six interactive Gaussian splat portraits
 - 两套成年人体白模由 `site/figures.js` 按关节和截面曲线生成。骨架和行走片段来自 [tevy Casual Walker v1 LOD1](https://tevy.dev/models/casual-walker)（CC0）。运行 `node tools/crew.mjs` 可从 `docs/walker.glb` 重建骨架及动作资源。同一骨架按视距切换两档网格，19 米以外使用远景网格，回到 16 米内恢复近景。树、草、树后补光环与设备均用代码生成。
 - 奶牛猫改编自 [madtrollstudio 的 Cat](https://poly.pizza/m/YvVobPlTlQ)，按 [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/) 署名，见[模型来源记录](https://github.com/druboni/find-the-cat/blob/main/CREDITS.md)。运行 `node tools/kitten.mjs` 从 `docs/cat.glb` 焊接 UV 接缝并调整体型。保留 928 个主体三角面，加上眼睛、耳内和鼻尖共 1,428 个三角面。手机横竖屏的草丛待机姿态放大 50%，点击包围盒跟随缩放。开箱时恢复统一演出尺寸。草丛和开箱共用一个网格，黑白毛色、眨眼与尾巴摆动由着色器实现。
 - 两块 LED 分别位于左侧立柱和中庭后墙正中。屏幕用 [Natural Earth 1:110m 陆地数据](https://github.com/nvkelso/natural-earth-vector/blob/master/geojson/ne_110m_land.geojson) 绘制海岸线，数据为[公有领域](https://www.naturalearthdata.com/about/terms-of-use/)。可用 `node tools/land.mjs` 从 `docs/land.geojson` 重建本地文件。两块屏幕与阅读面板共用 `site/news.js`。竖屏播所内快讯，第 10 秒首次换稿，此后每 12 秒换稿。横屏交替播联合政府新闻和技术简报，每条分别显示 15 秒和 18 秒。文字、生命卡、房间、网络、地图、轨道和波形全部用 Canvas 绘制，换稿才上传纹理，扫描光由着色器生成。图表属于示意。
-- 空间及交互参考 [Concrete Atrium](https://webgpu.com/showcase/bricelab-webgpu-concrete-atrium/)。标志来自 [火种档案](https://tac.zaona.top/logo)，由 Zaona、terminator7211、琦琦参与修复，按 [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/) 标注，本站调整颜色、排版并制作三维粒子版本。三维引擎和粒子代码的许可见 `site/vendor/three-LICENSE.txt`、`site/lib/TrueSplats-LICENSE.txt`。本项目是非官方、非商业纪念作品。电影、标志与肖像相关权利归各权利人，公开代码不授予第三方素材的再使用权。
+- 标志来自 [火种档案](https://tac.zaona.top/logo)，由 Zaona、terminator7211、琦琦参与修复，按 [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/) 标注，本站调整颜色、排版并制作三维粒子版本。三维引擎和粒子代码的许可见 `site/vendor/three-LICENSE.txt`、[粒子引擎许可](site/lib/TrueSplats-LICENSE.txt)。本项目是非官方、非商业纪念作品。电影、标志与肖像相关权利归各权利人，公开代码不授予第三方素材的再使用权。
 
 ## 资源优化记录
 
