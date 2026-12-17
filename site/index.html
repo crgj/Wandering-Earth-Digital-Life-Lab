@@ -48,7 +48,7 @@
     <p id="edition"></p>
     <a href="./" data-en="Enter the 3D atrium ↗">进入三维中庭　↗</a>
     <div id="records"></div>
-    <div class="credits"><span data-en="The atrium, the blueprint animation and the overhead particle shower are based on ">本站的中庭、蓝图入场动画和顶部喷口落下的粒子雨，均基于 Brice Deguigne 的作品 </span><a href="https://www.bricelab.dev/" target="_blank" rel="noopener">Bricelab</a><span data-en=" by Brice Deguigne. For this tribute, we added six interactive character portraits rendered with 3D Gaussian Splatting."> 的设计。本站为《流浪地球》新增了六份用三维高斯泼溅（3DGS）呈现的互动人物肖像。</span> <a href="https://webgpu.com/showcase/bricelab-webgpu-concrete-atrium/" target="_blank" rel="noopener" data-en="Original showcase ↗">原作展示 ↗</a></div>
+    <div id="reader-credits" class="credits"></div>
   </article>
 </section>
 <main id="lab" aria-label="生命档案" data-en-label="Archives" inert aria-busy="true">
@@ -82,7 +82,7 @@
         </svg>
         <span>THE WANDERING EARTH</span>
       </button>
-      <button id="plan" aria-label="蓝图模式" data-en-label="Blueprint" aria-pressed="false" title="蓝图模式" data-en-title="Blueprint">
+      <button id="plan" aria-label="蓝图模式" aria-pressed="false" title="蓝图模式">
         <span>蓝图模式</span><svg><use href="#arrow"/></svg>
       </button>
     </div>
@@ -118,12 +118,12 @@
     </div>
     <div class="tools">
       <button type="button" class="language"><svg aria-hidden="true"><use href="#globe"/></svg><span></span></button>
-      <button id="sound" aria-label="开启声音" data-en-label="Sound on" title="开启声音" data-en-title="Sound on" aria-pressed="false">
+      <button id="sound" aria-label="开启声音" title="开启声音" aria-pressed="false">
         <i></i><i></i><i></i><i></i><i></i>
       </button>
-      <button id="expand" aria-label="全屏" data-en-label="Full screen" title="全屏" data-en-title="Full screen"><svg><use href="#fullscreen"/></svg></button>
+      <button id="expand" aria-label="全屏" title="全屏"><svg><use href="#fullscreen"/></svg></button>
       <button id="home" title="复位视角 (R)" data-en-title="Reset view (R)" aria-label="复位视角" data-en-label="Reset view"><svg><use href="#reset"/></svg></button>
-      <button id="overview" title="中庭全景 (V)" data-en-title="Overview (V)" aria-pressed="false" aria-label="中庭全景 (V)" data-en-label="Overview (V)">
+      <button id="overview" title="中庭全景 (V)" aria-pressed="false" aria-label="中庭全景 (V)">
         <svg viewBox="0 0 24 24"><path d="m2 8 10-5 10 5-10 5zM2 12l10 5 10-5M2 16l10 5 10-5"/></svg><span>中庭全景</span>
       </button>
     </div>
@@ -161,7 +161,7 @@
     <h3 data-en="2058 · Beyond two minutes">2058　两分钟以外</h3>
     <p data-en="On the 550A, Tu Yaya can live for only two minutes at a time. Tu Hengyu connects her digital life card to the 550W, hoping to give his daughter a full lifetime.">在 550A 中，图丫丫每次运行只能维持约两分钟。图恒宇把她的数字生命卡接入 550W，希望女儿能够拥有完整的一生。</p>
     <h3 data-en="Design credits">设计来源与致谢</h3>
-    <p><span data-en="The atrium, the blueprint animation and the overhead particle shower are based on ">本站的中庭、蓝图入场动画和顶部喷口落下的粒子雨，均基于 Brice Deguigne 的作品 </span><a href="https://www.bricelab.dev/" target="_blank" rel="noopener">Bricelab</a><span data-en=" by Brice Deguigne. For this tribute, we added six interactive character portraits rendered with 3D Gaussian Splatting."> 的设计。本站为《流浪地球》新增了六份用三维高斯泼溅（3DGS）呈现的互动人物肖像。</span> <a href="https://webgpu.com/showcase/bricelab-webgpu-concrete-atrium/" target="_blank" rel="noopener" data-en="Original showcase ↗">原作展示 ↗</a></p>
+    <p id="design-credits"><span data-en="The atrium, the blueprint animation and the overhead particle shower are based on ">本站的中庭、蓝图入场动画和顶部喷口落下的粒子雨，均基于 Brice Deguigne 的作品 </span><a href="https://www.bricelab.dev/" target="_blank" rel="noopener">Bricelab</a><span data-en=" by Brice Deguigne. For this tribute, we added six interactive character portraits rendered with 3D Gaussian Splatting."> 的设计。本站为《流浪地球》新增了六份用三维高斯泼溅（3DGS）呈现的互动人物肖像。</span> <a href="https://webgpu.com/showcase/bricelab-webgpu-concrete-atrium/" target="_blank" rel="noopener" data-en="Original showcase ↗">原作展示 ↗</a></p>
     <div class="credits"><span data-en="A non-commercial fan tribute to The Wandering Earth.">《流浪地球》系列非商业纪念站。</span><br>
       <a href="https://i.ifeng.com/c/8MoYlNPiVil" target="_blank" rel="noopener" data-en="Film lore ↗">世界观资料 ↗</a>　<a href="https://www.gcores.com/articles/162106" target="_blank" rel="noopener" data-en="Production design ↗">电影美术设定 ↗</a><br>
       <span data-en="Emblems from ">标志来自</span><a href="https://tac.zaona.top/logo" target="_blank" rel="noopener" data-en="TAC Archive">火种档案</a><span data-en=", restored by Zaona, terminator7211 and Qiqi. Colors and layout adapted for 3D particles. ">，由 Zaona、terminator7211、琦琦参与修复。本站调整颜色、排版并制作三维粒子版本。</span><a href="https://creativecommons.org/licenses/by-nc/4.0/" target="_blank" rel="noopener">CC BY-NC 4.0</a><br>

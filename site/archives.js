@@ -1,4 +1,4 @@
-import {bilingual} from './locale.js';
+import {bilingual,t} from './locale.js';
 import {cast} from './cast.js';
 import {views} from './lib/views.js';
 
@@ -50,4 +50,5 @@ export const archives=cast.map(record=>{
   });
 });
 
+export const filmSuffix=file=>t('　《'+file.film+'》',' · '+file.film);
 export const number = i=>String(i+1).padStart(2,'0');

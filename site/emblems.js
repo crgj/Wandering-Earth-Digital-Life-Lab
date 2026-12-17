@@ -6,7 +6,7 @@ export function seededRandom(seed){
 export const emblems=[
   {id:'film',name:'流浪地球',latin:'THE WANDERING EARTH'},
   {id:'ueg',name:'地球联合政府',latin:'UNITED EARTH GOVERNMENT'},
-  {id:'mountain',name:'移山计划',latin:'MOUNTAIN MOVE PROJECT'},
+  {id:'mountain',name:'移山计划',latin:'MOVING MOUNTAIN PROJECT'},
   {id:'navigator',name:'领航员计划',latin:'NAVIGATOR PROJECT'},
   {id:'lunar',name:'逐月计划',latin:'LUNAR EXILE PROJECT'},
   {id:'ark',name:'方舟计划',latin:'ARK PROJECT'},

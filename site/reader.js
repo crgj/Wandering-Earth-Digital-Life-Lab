@@ -1,6 +1,6 @@
 import {t} from './locale.js';
 import {portraitThumb} from './menu.js';
-import {archives,number} from './archives.js';
+import {archives,number,filmSuffix} from './archives.js';
 import {channels} from './news.js';
 
 // Independent of Three.js, the GPU, image codecs and portrait transfers.
@@ -14,7 +14,7 @@ export function textArchive(root,doc=document){
     const entry=element('details');
     entry.open=open;
     const title=element('summary',label);
-    if(file)title.append(portraitThumb(file,doc),element('small',file.identity+t('　《'+file.film+'》',' · '+file.film)));
+    if(file)title.append(portraitThumb(file,doc),element('small',file.identity+filmSuffix(file)));
     entry.append(title,...paragraphs.map(p=>element('p',p)));
     root.append(entry);
   }

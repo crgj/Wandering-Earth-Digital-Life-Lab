@@ -1,4 +1,6 @@
 import {initLanguage,onLanguageChange,t} from './locale.js';
+const credits=document.getElementById('design-credits');
+document.getElementById('reader-credits').append(...credits.cloneNode(true).childNodes);
 initLanguage();
 const loading=document.getElementById('loading');
 const lab=document.getElementById('lab');

@@ -1,4 +1,5 @@
-import {onLanguageChange,t} from './locale.js';
+import {filmSuffix} from './archives.js';
+import {onLanguageChange} from './locale.js';
 
 export function portraitThumb(file,doc=document){
   const photo=doc.createElement('img');
@@ -26,7 +27,7 @@ export function personButton(file,index,select,doc=document){
   function render(){
     name.textContent=file.name;
     identity.textContent=file.identity;
-    button.title=file.label+t('　《'+file.film+'》',' · '+file.film);
+    button.title=file.label+filmSuffix(file);
     button.setAttribute('aria-label',button.title);
   }
   render();

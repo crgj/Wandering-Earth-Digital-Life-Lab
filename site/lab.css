@@ -575,7 +575,8 @@ header,footer{left:max(var(--edge),env(safe-area-inset-left));right:max(var(--ed
   .tools .language svg{display:none}
   .tools .language{min-width:28px}
 }
-@media(max-width:380px){.telemetry{display:none}}
+@media(max-width:380px){.tools,.pager{gap:.25em}}
+@media(max-width:345px){.tools,.pager{gap:.12em}.rate{letter-spacing:0}}
 /* Latin names need room alongside the portrait and the role, especially on phones. */
 :lang(en) #people .person{grid-template-columns:6.8em 1.82em 5.25em 1em;column-gap:.44em}
 :lang(en) #people :is(.person-name,.person-identity){letter-spacing:0}

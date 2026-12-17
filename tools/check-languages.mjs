@@ -75,6 +75,13 @@ try{
     assert.match(await page.locator('#timer').innerText(),/ 天 |上映日/);
     assert.equal(await page.locator('#about').innerText(),'研究所');
     assert.ok(await page.locator('#lab .language').isVisible());
+    assert.ok(await page.locator('#fps').isVisible(),'FPS indicator at '+width);
+    if(locale==='zh-CN')await toggle.click();
+    const manual=locale==='zh-CN'?'en':'zh-CN';
+    await page.reload();
+    await page.locator('#lab:not([inert])').waitFor({timeout:70000});
+    assert.equal(await page.locator('html').getAttribute('lang'),manual);
+    assert.equal(await page.locator('#about').innerText(),manual==='en'?'Institute':'研究所');
     assert.deepEqual(errors,[]);
     await page.close();
   }
